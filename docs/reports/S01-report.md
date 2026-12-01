@@ -75,6 +75,7 @@ Everything below was run locally on 2026-12-01 against `astro preview` (producti
 | Viewports checked visually | 360, 768, 1024, 1440 px (screenshots compared with the reference at 1440) |
 | Contrast (computed) | body #4A4E55/#F7F7F4 7.8; muted #666B73/#F7F7F4 5.0; button white/#315CEB 5.4; dark band #C9CBCF/#17191C 10.8; eyebrow #B4B7BC/#17191C 8.8. All ≥ 4.5. The `\|` separator in the header (2.5) is decorative and `aria-hidden`. |
 | Fonts | Inter 400/500/600/700 and IBM Plex Mono 400/500 loaded from `/_astro/` (latin + latin-ext subsets, so õ ä ö ü š ž are covered) |
+| PR CI (`ci.yml`, GitHub Actions) | **pass** (28 s): npm ci, astro check, astro build, plaintext-email check — PR #1 |
 | **Lighthouse** | **Not run.** Downloading Lighthouse via `npx` was blocked by the session's permission policy. There are no numbers to report. Erik can run it in Chrome DevTools on the preview or on the live site. |
 
 ## 4. Deviations from the reference / task, and why
