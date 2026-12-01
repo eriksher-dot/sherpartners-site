@@ -1,0 +1,48 @@
+---
+import type { Locale } from '../../config';
+import { t } from '../../content/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const d = t(Astro.props.locale).problem;
+---
+
+<section class="band-white" aria-labelledby="problem-title">
+  <div class="container inner">
+    <h2 id="problem-title" class="h2">{d.title}</h2>
+    <div class="text text-2">
+      {d.paragraphs.map((p) => <p>{p}</p>)}
+      <p class="tagline mono">{d.tagline}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .inner {
+    padding-block: var(--section-y-sm);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap-xl);
+  }
+
+  h2 {
+    flex: 1 1 420px;
+    min-width: 0;
+  }
+
+  .text {
+    flex: 1 1 460px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .tagline {
+    margin-top: 8px;
+    font-size: 15px;
+    color: var(--color-text);
+  }
+</style>

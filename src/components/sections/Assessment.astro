@@ -1,0 +1,112 @@
+---
+import { anchors, type Locale } from '../../config';
+import { t } from '../../content/i18n';
+import MailLink from '../MailLink.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const d = t(Astro.props.locale).assessment;
+---
+
+<section id={anchors.assessment} class="assessment" aria-labelledby="assessment-title">
+  <div class="container inner">
+    <div class="head">
+      <p class="eyebrow mono">{d.eyebrow}</p>
+      <h2 id="assessment-title" class="h2-lg">{d.title}</h2>
+      <p class="sub">{d.subSlogan}</p>
+      <p class="muted">{d.intro}</p>
+    </div>
+    <div class="cols">
+      <div class="col">
+        <h3>{d.stepsTitle}</h3>
+        <ol class="muted">
+          {d.steps.map((s) => <li>{s}</li>)}
+        </ol>
+      </div>
+      <div class="col">
+        <h3>{d.deliverablesTitle}</h3>
+        <ul class="muted">
+          {d.deliverables.map((s) => <li>{s}</li>)}
+        </ul>
+      </div>
+    </div>
+    <div class="foot">
+      <p class="muted closing">{d.closing}</p>
+      <MailLink variant="button" label={d.cta} subject={d.mailSubject} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .assessment {
+    background: var(--color-dark-bg);
+    color: var(--color-dark-text);
+  }
+
+  .assessment :global(:focus-visible) {
+    outline-color: var(--color-dark-text);
+  }
+
+  .inner {
+    padding-block: var(--section-y);
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .head {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 760px;
+  }
+
+  .eyebrow {
+    font-size: var(--text-label);
+    color: var(--color-dark-muted);
+    letter-spacing: 0.04em;
+  }
+
+  .sub {
+    font-size: var(--text-lead);
+    font-weight: 500;
+    color: #ffffff;
+  }
+
+  .muted {
+    color: var(--color-dark-text-2);
+  }
+
+  .cols {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap-l);
+  }
+
+  .col {
+    flex: 1 1 440px;
+    min-width: 0;
+  }
+
+  h3 {
+    margin-bottom: 16px;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    align-items: center;
+    border-top: 1px solid var(--color-dark-line);
+    padding-top: 32px;
+  }
+
+  .closing {
+    flex: 1 1 420px;
+    font-size: var(--text-small);
+  }
+</style>

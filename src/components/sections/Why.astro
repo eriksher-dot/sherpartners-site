@@ -1,0 +1,54 @@
+---
+import type { Locale } from '../../config';
+import { t } from '../../content/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const d = t(Astro.props.locale).why;
+---
+
+<section class="container why" aria-labelledby="why-title">
+  <h2 id="why-title" class="h2">{d.title}</h2>
+  <div class="grid">
+    {
+      d.items.map((item) => (
+        <div class="item">
+          <h3>{item.title}</h3>
+          <p class="text-2">{item.body}</p>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .why {
+    padding-block: var(--section-y);
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px 40px;
+  }
+
+  .item {
+    flex: 1 1 300px;
+    min-width: 0;
+  }
+
+  h3 {
+    margin-bottom: 6px;
+    font-size: 19px;
+    font-weight: 600;
+  }
+
+  p {
+    font-size: var(--text-small);
+  }
+</style>

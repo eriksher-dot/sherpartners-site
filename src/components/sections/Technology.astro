@@ -1,0 +1,44 @@
+---
+import type { Locale } from '../../config';
+import { t } from '../../content/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const d = t(Astro.props.locale).technology;
+---
+
+<section class="band-white" aria-labelledby="tech-title">
+  <div class="container inner">
+    <div class="text">
+      <h2 id="tech-title" class="h2">{d.title}</h2>
+      <p class="text-2">{d.body}</p>
+    </div>
+    <ul class="text-2">
+      {d.points.map((p) => <li>{p}</li>)}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .inner {
+    padding-block: var(--section-y-sm);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap-xl);
+  }
+
+  .text {
+    flex: 1 1 420px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  ul {
+    flex: 1 1 420px;
+    min-width: 0;
+  }
+</style>

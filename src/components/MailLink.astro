@@ -1,0 +1,46 @@
+---
+/**
+ * E-mail link with light spam obfuscation (decision W-07).
+ * The address is stored reversed in data attributes; the inline script in
+ * BaseLayout assembles `mailto:` and, for `variant="address"`, the visible text.
+ * Without JS: CTA buttons fall back to `#contact`; the address shows a
+ * `<noscript>` "name [at] domain" text.
+ */
+import { CONTACT_EMAIL, anchors } from '../config';
+
+interface Props {
+  variant: 'button' | 'address';
+  label?: string;
+  subject?: string;
+  fallbackText?: string;
+}
+
+const { variant, label, subject, fallbackText } = Astro.props;
+const reverse = (s: string) => [...s].reverse().join('');
+---
+
+{
+  variant === 'button' ? (
+    <a
+      class="btn"
+      href={`#${anchors.contact}`}
+      data-mail
+      data-u={reverse(CONTACT_EMAIL.user)}
+      data-d={reverse(CONTACT_EMAIL.domain)}
+      data-s={subject}
+    >
+      {label}
+    </a>
+  ) : (
+    <a
+      class="mail-address"
+      data-mail
+      data-u={reverse(CONTACT_EMAIL.user)}
+      data-d={reverse(CONTACT_EMAIL.domain)}
+      data-s={subject}
+    >
+      <span data-mail-text />
+      <noscript>{fallbackText}</noscript>
+    </a>
+  )
+}

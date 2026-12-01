@@ -1,0 +1,90 @@
+---
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-ext-400.css';
+import '@fontsource/inter/latin-500.css';
+import '@fontsource/inter/latin-ext-500.css';
+import '@fontsource/inter/latin-600.css';
+import '@fontsource/inter/latin-ext-600.css';
+import '@fontsource/inter/latin-700.css';
+import '@fontsource/inter/latin-ext-700.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-ext-400.css';
+import '@fontsource/ibm-plex-mono/latin-500.css';
+import '@fontsource/ibm-plex-mono/latin-ext-500.css';
+import '../styles/global.css';
+
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { SITE_URL, defaultLocale, pagePaths, type Locale, type PageKey } from '../config';
+import { t } from '../content/i18n';
+
+interface Props {
+  locale: Locale;
+  page: PageKey;
+  title: string;
+  description: string;
+}
+
+const { locale, page, title, description } = Astro.props;
+const d = t(locale);
+const paths = pagePaths[page];
+const canonical = new URL(paths[locale], SITE_URL).href;
+const otherLocale: Locale = locale === 'et' ? 'en' : 'et';
+---
+
+<!doctype html>
+<html lang={d.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="et" href={new URL(paths.et, SITE_URL).href} />
+    <link rel="alternate" hreflang="en" href={new URL(paths.en, SITE_URL).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL(paths[defaultLocale], SITE_URL).href} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SherPartners" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={d.ogLocale} />
+    <meta property="og:locale:alternate" content={t(otherLocale).ogLocale} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#F7F7F4" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{d.a11y.skipLink}</a>
+    <SiteHeader locale={locale} page={page} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter locale={locale} />
+    <script is:inline>
+      (function () {
+        var rev = function (s) {
+          return s.split('').reverse().join('');
+        };
+        document.querySelectorAll('[data-mail]').forEach(function (a) {
+          var addr = rev(a.getAttribute('data-u')) + '@' + rev(a.getAttribute('data-d'));
+          var subject = a.getAttribute('data-s');
+          a.setAttribute('href', 'mailto:' + addr + (subject ? '?subject=' + encodeURIComponent(subject) : ''));
+          var text = a.querySelector('[data-mail-text]');
+          if (text) text.textContent = addr;
+        });
+        // Keep the current section when switching language (anchor ids are shared).
+        document.querySelectorAll('[data-lang-switch]').forEach(function (a) {
+          a.addEventListener('click', function () {
+            if (location.hash && location.hash !== '#main') a.hash = location.hash;
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
+
+<style>
+  main:focus {
+    outline: none;
+  }
+</style>

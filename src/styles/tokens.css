@@ -1,0 +1,52 @@
+/* Design tokens (brief §10 + variant A reference). Change values here, not in components. */
+:root {
+  /* Colour */
+  --color-bg: #f7f7f4;
+  --color-surface: #ffffff;
+  --color-text: #17191c;
+  --color-text-strong-2: #3b3f45; /* hero subtitle */
+  --color-text-2: #4a4e55; /* body copy on light */
+  --color-muted: #666b73; /* labels, footer */
+  --color-separator: #9a9ea5; /* decorative only */
+  --color-line: #d9dad6;
+  --color-accent: #315ceb;
+  --color-accent-hover: #2549c4;
+  --color-on-accent: #ffffff;
+
+  /* Dark band */
+  --color-dark-bg: #17191c;
+  --color-dark-text: #f7f7f4;
+  --color-dark-text-2: #c9cbcf;
+  --color-dark-muted: #b4b7bc;
+  --color-dark-line: #3a3d42;
+
+  /* Type */
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --text-base: 17px;
+  --text-small: 16px;
+  --text-label: 14px;
+  --text-h1: clamp(36px, 6.4vw, 56px);
+  --text-h2: clamp(28px, 4.4vw, 38px);
+  --text-h2-lg: clamp(30px, 4.8vw, 42px);
+  --text-lead: clamp(19px, 2.4vw, 22px);
+
+  /* Layout */
+  --max-width: 1200px;
+  --gutter: 32px;
+  --section-y: 96px;
+  --section-y-sm: 88px;
+  --radius: 4px;
+  --gap-xl: 56px;
+  --gap-l: 48px;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --gutter: 20px;
+    --section-y: 64px;
+    --section-y-sm: 56px;
+    --gap-xl: 32px;
+    --gap-l: 32px;
+  }
+}
