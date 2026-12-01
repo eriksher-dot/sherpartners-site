@@ -1,0 +1,63 @@
+---
+import { anchors, type Locale } from '../../config';
+import { t } from '../../content/i18n';
+import MailLink from '../MailLink.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const d = t(Astro.props.locale).contact;
+---
+
+<section id={anchors.contact} class="contact" aria-labelledby="contact-title">
+  <div class="container inner">
+    <div class="text">
+      <h2 id="contact-title" class="h2-lg">{d.title}</h2>
+      <p class="text-2">{d.body}</p>
+    </div>
+    <div class="actions">
+      <MailLink variant="address" fallbackText={d.emailFallback} />
+      <MailLink variant="button" label={d.cta} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact {
+    border-top: 1px solid var(--color-line);
+  }
+
+  .inner {
+    padding-block: var(--section-y);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap-l);
+    align-items: flex-end;
+  }
+
+  .text {
+    flex: 1 1 520px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .actions {
+    flex: 0 1 360px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .actions :global(.mail-address) {
+    font-size: 24px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    overflow-wrap: anywhere;
+  }
+</style>

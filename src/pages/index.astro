@@ -1,0 +1,22 @@
+---
+// `/` always goes to `/et/` (decision D3). GitHub Pages has no server-side
+// redirects, so this is a static meta-refresh page with a visible fallback link.
+import { SITE_URL, pagePaths } from '../config';
+
+const target = pagePaths.home.et;
+const canonical = new URL(target, SITE_URL).href;
+---
+
+<!doctype html>
+<html lang="et">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SherPartners</title>
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href={canonical} />
+  </head>
+  <body style="font-family: system-ui, sans-serif; padding: 32px; background: #f7f7f4; color: #17191c">
+    <p><a href={target} style="color: #17191c">SherPartners</a></p>
+  </body>
+</html>

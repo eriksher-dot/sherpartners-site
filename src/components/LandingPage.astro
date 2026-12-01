@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from './sections/Hero.astro';
+import Problem from './sections/Problem.astro';
+import Services from './sections/Services.astro';
+import Assessment from './sections/Assessment.astro';
+import Process from './sections/Process.astro';
+import Technology from './sections/Technology.astro';
+import Why from './sections/Why.astro';
+import Contact from './sections/Contact.astro';
+import type { Locale } from '../config';
+import { t } from '../content/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const d = t(locale);
+---
+
+<BaseLayout locale={locale} page="home" title={d.meta.homeTitle} description={d.meta.homeDescription}>
+  <Hero locale={locale} />
+  <Problem locale={locale} />
+  <Services locale={locale} />
+  <Assessment locale={locale} />
+  <Process locale={locale} />
+  <Technology locale={locale} />
+  <Why locale={locale} />
+  <Contact locale={locale} />
+</BaseLayout>

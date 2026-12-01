@@ -1,0 +1,99 @@
+---
+// DRAFT privacy notice (Mustand / Draft). Data controller details and retention
+// period are placeholders until decision W-05 is completed; needs legal review.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MailLink from './MailLink.astro';
+import { pagePaths, type Locale } from '../config';
+import { t } from '../content/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const d = t(locale);
+const p = d.privacy;
+const githubPrivacyUrl =
+  'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement';
+---
+
+<BaseLayout locale={locale} page="privacy" title={d.meta.privacyTitle} description={d.meta.privacyDescription}>
+  <article class="container privacy">
+    <h1 class="h2-lg">{p.title}</h1>
+    <p class="updated mono">{p.updated}</p>
+    <p class="text-2">{p.intro}</p>
+
+    <h2>{p.controllerTitle}</h2>
+    <dl class="text-2">
+      {
+        p.controller.map((c) => (
+          <div>
+            <dt>{c.label}:</dt>
+            <dd>{c.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+
+    <h2>{p.cookiesTitle}</h2>
+    <p class="text-2">{p.cookiesBody}</p>
+
+    <h2>{p.emailTitle}</h2>
+    <p class="text-2">{p.emailBody}</p>
+    <p class="text-2">{p.retention}</p>
+
+    <h2>{p.hostingTitle}</h2>
+    <p class="text-2">{p.hostingBody}</p>
+    <p><a href={githubPrivacyUrl} hreflang="en" rel="noopener">{p.hostingLink}</a></p>
+
+    <h2>{p.contactTitle}</h2>
+    <p class="text-2">{p.contactBody}</p>
+    <p class="mail"><MailLink variant="address" fallbackText={d.contact.emailFallback} /></p>
+
+    <p class="back"><a href={pagePaths.home[locale]}>← {p.backHome}</a></p>
+  </article>
+</BaseLayout>
+
+<style>
+  .privacy {
+    max-width: calc(760px + 2 * var(--gutter));
+    padding-block: var(--section-y-sm) var(--section-y);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  h2 {
+    margin-top: 24px;
+    font-size: 22px;
+    font-weight: 600;
+  }
+
+  .updated {
+    font-size: var(--text-label);
+    color: var(--color-muted);
+  }
+
+  dl {
+    margin: 0;
+  }
+
+  dl div {
+    display: flex;
+    gap: 8px;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  .mail :global(.mail-address) {
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .back {
+    margin-top: 32px;
+  }
+</style>

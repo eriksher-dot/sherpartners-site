@@ -1,0 +1,83 @@
+---
+import { anchors, pagePaths, type Locale } from '../config';
+import { t } from '../content/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const d = t(locale);
+const home = pagePaths.home[locale];
+const year = new Date().getFullYear(); // build time
+const links = [
+  { href: `${home}#${anchors.services}`, label: d.footer.services },
+  { href: `${home}#${anchors.assessment}`, label: d.footer.assessment },
+  { href: `${home}#${anchors.contact}`, label: d.footer.contact },
+  { href: pagePaths.privacy[locale], label: d.footer.privacy },
+];
+---
+
+<footer class="site-footer">
+  <div class="container inner">
+    <p>
+      <span class="brand">SherPartners</span> · <span lang="en">{d.hero.slogan}</span>
+    </p>
+    <nav aria-label={d.a11y.footerNav}>
+      <ul>
+        {
+          links.map((l) => (
+            <li>
+              <a href={l.href}>{l.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <p class="copyright">{d.footer.copyright(year)}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--color-line);
+    font-size: 15px;
+    color: var(--color-muted);
+  }
+
+  .inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 32px;
+    justify-content: space-between;
+    align-items: center;
+    padding-block: 40px;
+  }
+
+  .brand {
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+  }
+
+  li {
+    margin: 0;
+  }
+
+  a {
+    color: var(--color-muted);
+    display: inline-block;
+    padding-block: 4px;
+  }
+
+  a:hover {
+    color: var(--color-accent);
+  }
+</style>

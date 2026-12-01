@@ -1,0 +1,100 @@
+---
+import { anchors, type Locale } from '../../config';
+import { t } from '../../content/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const d = t(Astro.props.locale).hero;
+---
+
+<section class="hero container" aria-labelledby="hero-title">
+  <div class="copy">
+    <p class="eyebrow mono">{d.eyebrow}</p>
+    <h1 id="hero-title" lang="en">{d.slogan}</h1>
+    <p class="subtitle">{d.subtitle}</p>
+    <p class="body text-2">{d.body}</p>
+    <div class="ctas">
+      <a class="btn" href={`#${anchors.contact}`}>{d.primaryCta}</a>
+      <a class="secondary" href={`#${anchors.services}`}>{d.secondaryCta}</a>
+    </div>
+  </div>
+  <div class="art">
+    <img
+      src="/illustrations/hero.svg"
+      width="496"
+      height="298"
+      alt={d.imageAlt}
+      fetchpriority="high"
+      decoding="async"
+    />
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-top: var(--section-y-sm);
+    padding-bottom: var(--section-y);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap-xl);
+    align-items: center;
+  }
+
+  .copy {
+    flex: 1 1 460px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .eyebrow {
+    font-size: var(--text-label);
+    color: var(--color-muted);
+    letter-spacing: 0.02em;
+  }
+
+  h1 {
+    font-size: var(--text-h1);
+    line-height: 1.08;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+
+  .subtitle {
+    font-size: var(--text-lead);
+    line-height: 1.4;
+    font-weight: 500;
+    color: var(--color-text-strong-2);
+  }
+
+  .body {
+    max-width: 560px;
+  }
+
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+    margin-top: 8px;
+  }
+
+  .secondary {
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    padding-block: 12px;
+  }
+
+  .art {
+    flex: 1 1 460px;
+    min-width: 0;
+  }
+
+  .art img {
+    width: 100%;
+  }
+</style>

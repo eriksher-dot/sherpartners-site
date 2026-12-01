@@ -1,0 +1,88 @@
+---
+import { pagePaths, type Locale, type PageKey } from '../config';
+import { t } from '../content/i18n';
+
+interface Props {
+  locale: Locale;
+  page: PageKey;
+}
+
+const { locale, page } = Astro.props;
+const d = t(locale);
+const homeHref = page === 'home' ? '#top' : pagePaths.home[locale];
+const languages = [
+  { code: 'et' as const, short: 'ET' },
+  { code: 'en' as const, short: 'EN' },
+];
+---
+
+<header id="top" class="site-header container">
+  <a class="wordmark" href={homeHref} aria-label={d.a11y.homeLink}>SherPartners</a>
+  <nav class="lang mono" aria-label={d.a11y.languageNav}>
+    {
+      languages.map((l, i) => (
+        <>
+          {i > 0 && (
+            <span class="sep" aria-hidden="true">
+              |
+            </span>
+          )}
+          <a
+            href={pagePaths[page][l.code]}
+            hreflang={l.code}
+            lang={l.code}
+            aria-current={l.code === locale ? 'page' : undefined}
+            data-lang-switch={l.code === locale ? undefined : ''}
+          >
+            {l.short}
+          </a>
+        </>
+      ))
+    }
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding-block: 24px;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .wordmark {
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: -0.01em;
+    color: var(--color-text);
+  }
+
+  .lang {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    font-size: var(--text-label);
+  }
+
+  .lang a {
+    text-decoration: none;
+    color: var(--color-muted);
+    padding: 10px 6px;
+  }
+
+  .lang a[aria-current='page'] {
+    color: var(--color-text);
+    font-weight: 500;
+  }
+
+  .lang a:hover {
+    color: var(--color-accent);
+  }
+
+  .sep {
+    color: var(--color-separator);
+  }
+</style>
