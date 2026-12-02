@@ -13,7 +13,7 @@ const heroSvg = buildHeroSvg(d.imageAlt);
 
 <section class="hero container" aria-labelledby="hero-title">
   <div class="copy">
-    <p class="eyebrow mono">{d.eyebrow}</p>
+    <p class="eyebrow label">{d.eyebrow}</p>
     <h1 id="hero-title" lang="en">{d.slogan}</h1>
     <p class="subtitle">{d.subtitle}</p>
     <p class="body text-2">{d.body}</p>
@@ -43,12 +43,6 @@ const heroSvg = buildHeroSvg(d.imageAlt);
     display: flex;
     flex-direction: column;
     gap: 24px;
-  }
-
-  .eyebrow {
-    font-size: var(--text-label);
-    color: var(--color-muted);
-    letter-spacing: 0.02em;
   }
 
   h1 {
