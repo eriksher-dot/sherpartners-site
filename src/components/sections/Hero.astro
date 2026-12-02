@@ -1,12 +1,14 @@
 ---
 import { anchors, type Locale } from '../../config';
 import { t } from '../../content/i18n';
+import { buildHeroSvg } from '../../lib/heroDrawing';
 
 interface Props {
   locale: Locale;
 }
 
 const d = t(Astro.props.locale).hero;
+const heroSvg = buildHeroSvg(d.imageAlt);
 ---
 
 <section class="hero container" aria-labelledby="hero-title">
@@ -21,14 +23,7 @@ const d = t(Astro.props.locale).hero;
     </div>
   </div>
   <div class="art">
-    <img
-      src="/illustrations/hero.svg"
-      width="496"
-      height="298"
-      alt={d.imageAlt}
-      fetchpriority="high"
-      decoding="async"
-    />
+    <Fragment set:html={heroSvg} />
   </div>
 </section>
 
@@ -94,7 +89,55 @@ const d = t(Astro.props.locale).hero;
     min-width: 0;
   }
 
-  .art img {
+  .art :global(.hero-drawing) {
+    display: block;
     width: 100%;
+    height: auto;
+    aspect-ratio: 496 / 298;
+  }
+
+  /* One-off self-drawing animation (~1.6 s). Reduced motion: static drawing. */
+  @media (prefers-reduced-motion: no-preference) {
+    .art :global(.hd-grid) {
+      animation: hd-fade 0.5s ease-out 0s both;
+    }
+
+    .art :global(.hd-line) {
+      stroke-dasharray: 1;
+      animation:
+        hd-draw var(--dur) ease-in-out var(--d) both,
+        hd-fill 0.2s linear var(--f) both;
+    }
+
+    .art :global(.hd-dot) {
+      animation: hd-fade 0.2s ease-out var(--d) both;
+    }
+  }
+
+  @keyframes hd-fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  /* stroke-opacity hides the round cap dot that would otherwise sit at the path start. */
+  @keyframes hd-draw {
+    0% {
+      stroke-dashoffset: 1;
+      stroke-opacity: 0;
+    }
+    1% {
+      stroke-opacity: 1;
+    }
+    100% {
+      stroke-dashoffset: 0;
+      stroke-opacity: 1;
+    }
+  }
+
+  @keyframes hd-fill {
+    from {
+      fill-opacity: 0;
+    }
   }
 </style>

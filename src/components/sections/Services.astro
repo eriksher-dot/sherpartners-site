@@ -1,6 +1,7 @@
 ---
 import { anchors, type Locale } from '../../config';
 import { t } from '../../content/i18n';
+import SectionLabel from '../SectionLabel.astro';
 
 interface Props {
   locale: Locale;
@@ -18,11 +19,14 @@ const sizes = {
 ---
 
 <section id={anchors.services} class="container services" aria-labelledby="services-title">
-  <h2 id="services-title" class="h2">{d.title}</h2>
+  <div class="head">
+    <SectionLabel locale={Astro.props.locale} section="services" />
+    <h2 id="services-title" class="h2">{d.title}</h2>
+  </div>
   <div class="grid">
     {
       d.items.map((item) => (
-        <article class="card">
+        <article class="card ticks">
           <img
             src={`/illustrations/${item.illustration}.svg`}
             width={sizes[item.illustration][0]}
@@ -49,7 +53,10 @@ const sizes = {
     padding-block: var(--section-y);
   }
 
-  h2 {
+  .head {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
     max-width: 720px;
     margin-bottom: 48px;
   }

@@ -1,6 +1,7 @@
 ---
 import { anchors, type Locale } from '../../config';
 import { t } from '../../content/i18n';
+import SectionLabel from '../SectionLabel.astro';
 
 interface Props {
   locale: Locale;
@@ -13,13 +14,14 @@ const rows = ['situation', 'solution', 'measure'] as const;
 <section id={anchors.examples} class="band-white" aria-labelledby="examples-title">
   <div class="container inner">
     <div class="intro">
+      <SectionLabel locale={Astro.props.locale} section="examples" />
       <h2 id="examples-title" class="h2">{d.title}</h2>
       <p class="text-2">{d.intro}</p>
     </div>
     <div class="grid">
       {
         d.items.map((item) => (
-          <article class="card">
+          <article class="card ticks">
             <h3>{item.title}</h3>
             <dl>
               {rows.map((r) => (

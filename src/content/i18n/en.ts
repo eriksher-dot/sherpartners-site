@@ -17,6 +17,16 @@ export const en: Dictionary = {
     homeLink: 'SherPartners — home',
     footerNav: 'Footer navigation',
   },
+  sectionLabels: {
+    problem: 'Problem',
+    approach: 'Approach',
+    services: 'Services',
+    assessment: 'Assessment',
+    process: 'How we work',
+    examples: 'Examples',
+    why: 'Why us',
+    contact: 'Contact',
+  },
   hero: {
     eyebrow: 'Business Efficiency & Technology Partner',
     slogan: 'Stop doing busywork. Start creating value.',

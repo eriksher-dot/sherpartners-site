@@ -1,6 +1,7 @@
 ---
 import { anchors, type Locale } from '../../config';
 import { t } from '../../content/i18n';
+import SectionLabel from '../SectionLabel.astro';
 import MailLink from '../MailLink.astro';
 
 interface Props {
@@ -13,6 +14,7 @@ const d = t(Astro.props.locale).contact;
 <section id={anchors.contact} class="contact" aria-labelledby="contact-title">
   <div class="container inner">
     <div class="text">
+      <SectionLabel locale={Astro.props.locale} section="contact" />
       <h2 id="contact-title" class="h2-lg">{d.title}</h2>
       <p class="text-2">{d.body}</p>
     </div>

@@ -1,6 +1,7 @@
 ---
 import type { Locale } from '../../config';
 import { t } from '../../content/i18n';
+import SectionLabel from '../SectionLabel.astro';
 
 interface Props {
   locale: Locale;
@@ -10,7 +11,10 @@ const d = t(Astro.props.locale).process;
 ---
 
 <section class="container process" aria-labelledby="process-title">
-  <h2 id="process-title" class="h2">{d.title}</h2>
+  <div class="head">
+    <SectionLabel locale={Astro.props.locale} section="process" />
+    <h2 id="process-title" class="h2">{d.title}</h2>
+  </div>
   <ol class="steps">
     {
       d.steps.map((s, i) => (
@@ -34,7 +38,10 @@ const d = t(Astro.props.locale).process;
     gap: 40px;
   }
 
-  h2 {
+  .head {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
     max-width: 720px;
   }
 
