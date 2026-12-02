@@ -28,7 +28,7 @@ export const en: Dictionary = {
     contact: 'Contact',
   },
   hero: {
-    eyebrow: 'Business Efficiency & Technology Partner',
+    eyebrow: 'Business & Technology Efficiency Partner',
     slogan: 'Stop doing busywork. Start creating value.',
     subtitle: 'Less routine. More value. Smarter businesses.',
     body: 'We help businesses identify inefficiencies, simplify workflows and apply technology to reduce repetitive manual work, giving people more time for work that creates real value. We start with the business need, not the technology.',
@@ -227,7 +227,7 @@ export const en: Dictionary = {
     emailFallback: 'erik [at] sher.com',
   },
   footer: {
-    positioning: 'Business Efficiency & Technology Partner',
+    positioning: 'Business & Technology Efficiency Partner',
     services: 'Services',
     assessment: 'Assessment',
     contact: 'Contact',
