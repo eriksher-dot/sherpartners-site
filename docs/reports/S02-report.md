@@ -62,18 +62,28 @@ All run locally on 2026-12-02 against `astro preview` (production build).
 | How we work at 1024 px | 4 steps in one row, ET and EN (screenshots) |
 | Headings | One `h1`. Section titles are `h2`; card and step titles are `h3` |
 | PR CI (#2) | **pass** (19 s): npm ci, astro check, astro build, plaintext-email check |
+| Console / network errors (after the fixes in §7) | None on `/`, `/et/`, `/en/`, `/et/privaatsus/`, `/en/privacy/` or `/404.html`: no exceptions, console errors or warnings, and no 4xx responses. `favicon.ico`, `favicon.svg` and `apple-touch-icon.png` all return 200. |
 | Lighthouse | not run (as in S01) |
 
 ## 5. Deviations and notes
 
 1. **Privacy page: voice only.** §1 says the privacy pages stay unchanged, but §3 requires no "sinu/sul/sind" anywhere in the ET UI. I changed only the three informal forms: "Kui kirjutad" → "Kui kirjutate", "sinu sõnumit … sulle … sinu päringu" → "teie … teile … teie", and "kirjuta meile" → "kirjutage meile". The content is unchanged.
-2. **ET CTAs keep the informal imperative.** "Tutvu hindamisteenusega", "Küsi hindamise pakkumist" and "Võta ühendust" are used verbatim from §4. They use the informal "sina" verb form, while the rest of the page uses "teie". The 404 page's "Mine avalehele" has the same form. **Erik to decide:** keep them as button convention, or change to "Tutvuge", "Küsige", "Võtke ühendust" and "Minge avalehele".
+2. **ET CTA voice:** resolved by Erik; see §7.
 3. **Typographic apostrophes in EN.** "users’", "let’s" and "Let’s" use ’ instead of ', as in S01. The wording is unchanged.
 4. **How we work layout.** The step row changed from flex to grid. In S01 it already broke into 3 + 1 at 1024 px, and the longer step-4 title made this more visible. It now holds 4 columns from 900 px.
 5. **Examples band is white** with off-white cards. This separates the section from How we work and Why, which sit on the page background.
 
 ## 6. Open TODOs
 
-1. **Favicon:** `/favicon.ico` returns 404, so each page load logs one console error. This was already true in S01; the S01 report missed it. It needs a small brand icon (Erik's call).
-2. ET CTA voice (§5.2): Erik to decide.
-3. Unchanged from S01: legal details (W-05), privacy controller data and retention period, domain e-mail, `Organization` schema, `og:image`, Lighthouse numbers.
+1. Unchanged from S01: legal details (W-05), privacy controller data and retention period, domain e-mail, `Organization` schema, `og:image`, Lighthouse numbers.
+
+## 7. Follow-up fixes before merge (Erik, 2026-12-02)
+
+1. **ET buttons now use the formal imperative:**
+   - "Tutvu hindamisteenusega" → **"Tutvuge hindamisteenusega"**
+   - "Küsi hindamise pakkumist" → **"Küsige hindamise pakkumist"**
+   - "Võta ühendust" → **"Võtke ühendust"**
+   - 404 link: "Mine avalehele" → **"Avalehele"**
+   - The hero primary CTA is unchanged.
+2. **One more singular imperative found and changed:** the skip link "Liigu sisu juurde" → **"Otse sisu juurde"**. This is a neutral form, in the same style as "Avalehele". I checked every link text on `/et/`, `/et/privaatsus/` and `/404.html` (Estonian part); no singular imperative remains.
+3. **Favicon:** Erik's `public/favicon.svg`, `public/favicon.ico` (16 + 32 px) and `public/apple-touch-icon.png` (180×180) are committed. I checked that the SVG has no scripts or links. The three `<link>` tags are in `BaseLayout.astro`, and in `404.astro`, which does not use the layout. The favicon console error from S01 is gone.
