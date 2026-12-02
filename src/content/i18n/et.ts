@@ -12,7 +12,7 @@ export const et: Dictionary = {
     privacyDescription: 'Kuidas SherPartners käsitleb isikuandmeid seoses selle veebilehega.',
   },
   a11y: {
-    skipLink: 'Liigu sisu juurde',
+    skipLink: 'Otse sisu juurde',
     languageNav: 'Keel',
     homeLink: 'SherPartners — avaleht',
     footerNav: 'Jaluse navigatsioon',
@@ -23,7 +23,7 @@ export const et: Dictionary = {
     subtitle: 'Vähem rutiini. Rohkem väärtust. Targemalt töötavad ettevõtted.',
     body: 'Aitame ettevõtetel leida ebaefektiivsust, lihtsustada tööprotsesse ja rakendada tehnoloogiat, et vähendada korduvat käsitööd ning anda inimestele rohkem aega sisuliseks väärtusloomeks. Alustame tegelikust ärivajadusest, mitte tehnoloogiast.',
     primaryCta: 'Räägime teie ettevõtte võimalustest',
-    secondaryCta: 'Tutvu hindamisteenusega',
+    secondaryCta: 'Tutvuge hindamisteenusega',
     imageAlt: 'Joonis: eraldi plokid liidetakse korrastatud süsteemiks',
   },
   problem: {
@@ -127,7 +127,7 @@ export const et: Dictionary = {
     ],
     closing:
       'Hindamine on iseseisev tasuline teenus ega kohusta tellima järgnevat arendusprojekti. Töö ulatus ja hind lepitakse kokku enne alustamist.',
-    cta: 'Küsi hindamise pakkumist',
+    cta: 'Küsige hindamise pakkumist',
     mailSubject: 'Hindamise pakkumine',
   },
   process: {
@@ -213,7 +213,7 @@ export const et: Dictionary = {
   contact: {
     title: 'Alustame ühest küsimusest: kus teie ettevõte kaotab kõige rohkem aega?',
     body: 'Kui teie ettevõttes on protsesse, mis võtavad liiga palju aega või nõuavad korduvat käsitööd, räägime neist. Esimene vestlus aitab hinnata, kas ja millist kasu võiks protsesside analüüs või automatiseerimine tuua.',
-    cta: 'Võta ühendust',
+    cta: 'Võtke ühendust',
     emailFallback: 'erik [ät] sher.com',
   },
   footer: {
