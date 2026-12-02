@@ -61,7 +61,7 @@ All run locally on 2026-12-02 against `astro preview` (production build).
 | Horizontal overflow | None at 360 px or 390 px (ET and EN) |
 | How we work at 1024 px | 4 steps in one row, ET and EN (screenshots) |
 | Headings | One `h1`. Section titles are `h2`; card and step titles are `h3` |
-| PR CI | see the PR |
+| PR CI (#2) | **pass** (19 s): npm ci, astro check, astro build, plaintext-email check |
 | Lighthouse | not run (as in S01) |
 
 ## 5. Deviations and notes
