@@ -19,6 +19,19 @@ export const pagePaths = {
 
 export type PageKey = keyof typeof pagePaths;
 
+/** Landing-page sections after the hero, in page order. Section label numbers come from this. */
+export const sectionOrder = [
+  'problem',
+  'approach',
+  'services',
+  'assessment',
+  'process',
+  'examples',
+  'why',
+  'contact',
+] as const;
+export type SectionKey = (typeof sectionOrder)[number];
+
 /** Section anchors are identical in both locales so the language switch can keep them. */
 export const anchors = {
   approach: 'approach',

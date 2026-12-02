@@ -17,6 +17,16 @@ export const et: Dictionary = {
     homeLink: 'SherPartners — avaleht',
     footerNav: 'Jaluse navigatsioon',
   },
+  sectionLabels: {
+    problem: 'Probleem',
+    approach: 'Lähenemine',
+    services: 'Teenused',
+    assessment: 'Hindamisteenus',
+    process: 'Tööviis',
+    examples: 'Näited',
+    why: 'Miks meie',
+    contact: 'Kontakt',
+  },
   hero: {
     eyebrow: 'Äri- ja tehnoloogiaefektiivsuse partner',
     slogan: 'Stop doing busywork. Start creating value.',

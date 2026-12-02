@@ -1,0 +1,43 @@
+---
+/** Decorative drafting-sheet label above a section heading: "—— 02 · Approach". */
+import { sectionOrder, type Locale, type SectionKey } from '../config';
+import { t } from '../content/i18n';
+
+interface Props {
+  locale: Locale;
+  section: SectionKey;
+  dark?: boolean;
+}
+
+const { locale, section, dark = false } = Astro.props;
+const number = String(sectionOrder.indexOf(section) + 1).padStart(2, '0');
+---
+
+<p class:list={['section-label', 'mono', { dark }]} aria-hidden="true">
+  <span class="rule"></span>{number} · {t(locale).sectionLabels[section]}
+</p>
+
+<style>
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.4;
+    letter-spacing: 0.04em;
+    color: var(--color-muted);
+  }
+
+  .rule {
+    flex: none;
+    width: 24px;
+    height: 1px;
+    background: currentColor;
+  }
+
+  /* --color-muted is 3.3:1 on the dark band; the band's own grey is 8.8:1. */
+  .dark {
+    color: var(--color-dark-muted);
+  }
+</style>

@@ -1,6 +1,7 @@
 ---
 import { anchors, type Locale } from '../../config';
 import { t } from '../../content/i18n';
+import SectionLabel from '../SectionLabel.astro';
 
 interface Props {
   locale: Locale;
@@ -11,11 +12,12 @@ const d = t(Astro.props.locale).approach;
 
 <section id={anchors.approach} class="container approach" aria-labelledby="approach-title">
   <div class="text">
+    <SectionLabel locale={Astro.props.locale} section="approach" />
     <h2 id="approach-title" class="h2">{d.title}</h2>
     <p class="text-2">{d.body}</p>
   </div>
   <ul class="cards">
-    {d.cards.map((c) => <li>{c}</li>)}
+    {d.cards.map((c) => <li class="ticks">{c}</li>)}
   </ul>
 </section>
 

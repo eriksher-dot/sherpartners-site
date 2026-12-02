@@ -1,3 +1,5 @@
+import type { SectionKey } from '../../config';
+
 /**
  * Shape of a locale dictionary. Both `et.ts` and `en.ts` are typed as
  * `Dictionary`, so `astro check` fails if either misses or adds a key.
@@ -17,6 +19,8 @@ export interface Dictionary {
     homeLink: string;
     footerNav: string;
   };
+  /** Decorative section labels (numbered from `sectionOrder` in config.ts). */
+  sectionLabels: Record<SectionKey, string>;
   hero: {
     eyebrow: string;
     slogan: string;
