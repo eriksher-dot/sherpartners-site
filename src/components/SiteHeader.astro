@@ -1,6 +1,7 @@
 ---
 import { pagePaths, type Locale, type PageKey } from '../config';
 import { t } from '../content/i18n';
+import Logo from './brand/Logo.astro';
 
 interface Props {
   locale: Locale;
@@ -17,8 +18,8 @@ const languages = [
 ---
 
 <header id="top" class="site-header container">
-  <a class="wordmark" href={homeHref} aria-label={d.a11y.homeLink}>SherPartners</a>
-  <nav class="lang mono" aria-label={d.a11y.languageNav}>
+  <a class="home" href={homeHref} aria-label={d.a11y.homeLink}><Logo class="logo-header" /></a>
+  <nav class="lang label" aria-label={d.a11y.languageNav}>
     {
       languages.map((l, i) => (
         <>
@@ -52,19 +53,25 @@ const languages = [
     border-bottom: 1px solid var(--color-line);
   }
 
-  .wordmark {
-    text-decoration: none;
-    font-weight: 700;
-    font-size: 20px;
-    letter-spacing: -0.01em;
-    color: var(--color-text);
+  .home {
+    display: block;
+    flex: none;
+  }
+
+  .home :global(.logo-header) {
+    height: 48px;
+  }
+
+  @media (max-width: 640px) {
+    .home :global(.logo-header) {
+      height: 40px;
+    }
   }
 
   .lang {
     display: flex;
     gap: 8px;
     align-items: center;
-    font-size: var(--text-label);
   }
 
   .lang a {
@@ -75,11 +82,13 @@ const languages = [
 
   .lang a[aria-current='page'] {
     color: var(--color-text);
-    font-weight: 500;
+    font-weight: 700;
   }
 
   .lang a:hover {
-    color: var(--color-accent);
+    color: var(--color-text);
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 
   .sep {

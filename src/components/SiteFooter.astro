@@ -1,6 +1,7 @@
 ---
 import { anchors, pagePaths, type Locale } from '../config';
 import { t } from '../content/i18n';
+import Logo from './brand/Logo.astro';
 
 interface Props {
   locale: Locale;
@@ -20,10 +21,13 @@ const links = [
 
 <footer class="site-footer">
   <div class="container inner">
-    <p>
-      <span class="brand">SherPartners</span> · {d.footer.positioning} ·{' '}
-      <span lang="en">{d.hero.slogan}</span>
-    </p>
+    <div class="brand">
+      <Logo class="logo-footer" />
+      <p>
+        <span class="visually-hidden">SherPartners · </span>{d.footer.positioning} ·{' '}
+        <span lang="en">{d.hero.slogan}</span>
+      </p>
+    </div>
     <nav aria-label={d.a11y.footerNav}>
       <ul>
         {
@@ -56,8 +60,14 @@ const links = [
   }
 
   .brand {
-    font-weight: 700;
-    color: var(--color-text);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* no stretch: the SVG box must hug the artwork */
+    gap: 12px;
+  }
+
+  .brand :global(.logo-footer) {
+    height: 36px;
   }
 
   ul {
@@ -79,6 +89,6 @@ const links = [
   }
 
   a:hover {
-    color: var(--color-accent);
+    color: var(--color-text);
   }
 </style>
