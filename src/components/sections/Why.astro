@@ -10,7 +10,10 @@ const d = t(Astro.props.locale).why;
 ---
 
 <section class="container why" aria-labelledby="why-title">
-  <h2 id="why-title" class="h2">{d.title}</h2>
+  <div class="intro">
+    <h2 id="why-title" class="h2">{d.title}</h2>
+    <p class="text-2">{d.intro}</p>
+  </div>
   <div class="grid">
     {
       d.items.map((item) => (
@@ -29,6 +32,17 @@ const d = t(Astro.props.locale).why;
     display: flex;
     flex-direction: column;
     gap: 40px;
+  }
+
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 720px;
+  }
+
+  .intro p {
+    font-size: var(--text-base);
   }
 
   .grid {

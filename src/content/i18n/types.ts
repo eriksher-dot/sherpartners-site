@@ -31,13 +31,16 @@ export interface Dictionary {
     paragraphs: string[];
     tagline: string;
   };
+  approach: {
+    title: string;
+    body: string;
+    cards: string[];
+  };
   services: {
     title: string;
-    intro: string;
     items: {
       illustration: 'service-process' | 'service-automation' | 'service-solutions' | 'service-data';
       title: string;
-      lead: string;
       body: string;
       bullets: string[];
     }[];
@@ -57,17 +60,17 @@ export interface Dictionary {
   };
   process: {
     title: string;
-    intro: string;
     steps: { title: string; body: string }[];
-    tagline: string;
   };
-  technology: {
+  examples: {
     title: string;
-    body: string;
-    points: string[];
+    intro: string;
+    labels: { situation: string; solution: string; measure: string };
+    items: { title: string; situation: string; solution: string; measure: string }[];
   };
   why: {
     title: string;
+    intro: string;
     items: { title: string; body: string }[];
   };
   contact: {
@@ -77,6 +80,7 @@ export interface Dictionary {
     emailFallback: string;
   };
   footer: {
+    positioning: string;
     services: string;
     assessment: string;
     contact: string;

@@ -1,0 +1,56 @@
+---
+import { anchors, type Locale } from '../../config';
+import { t } from '../../content/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const d = t(Astro.props.locale).approach;
+---
+
+<section id={anchors.approach} class="container approach" aria-labelledby="approach-title">
+  <div class="text">
+    <h2 id="approach-title" class="h2">{d.title}</h2>
+    <p class="text-2">{d.body}</p>
+  </div>
+  <ul class="cards">
+    {d.cards.map((c) => <li>{c}</li>)}
+  </ul>
+</section>
+
+<style>
+  .approach {
+    padding-block: var(--section-y-sm);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap-xl);
+    align-items: center;
+  }
+
+  .text {
+    flex: 1 1 420px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .cards {
+    flex: 1 1 460px;
+    min-width: 0;
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .cards li {
+    margin: 0;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    padding: 18px 24px;
+    font-weight: 500;
+  }
+</style>
