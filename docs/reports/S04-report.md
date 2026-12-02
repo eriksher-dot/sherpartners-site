@@ -180,7 +180,7 @@ Package root `P = ~/Documents/SherPartners_Website_Brand_Package_v1.0/brand/asse
 |---|---|
 | `astro check` | 0 errors, 0 warnings, 0 hints |
 | `astro build` | 6 pages, no warnings |
-| CI | not run yet: the branch is not pushed (see Delivery) |
+| CI (PR #4) | **success**: [run 46986918496](https://github.com/eriksher-dot/sherpartners-site/actions/runs/46986918496) on `e0752ad`: `npm ci`, `astro check`, `astro build`, e-mail-not-in-plain-text check all green |
 | Console errors, failed requests | none (ET, EN; headless Chrome) |
 | External requests (Google Fonts etc.) | none |
 | Hero CTA in first screen, 390×844 | CTA bottom at 679 px (ET), 670 px (EN) < 844 ✓ (with the 40 px mobile logo) |
@@ -217,8 +217,7 @@ The PNGs are quantised to 128 colours to keep the repo small (2.1 MB total).
 
 ## Delivery
 
-The work is ready, but nothing is committed or pushed yet: the commit was blocked by the session's permission settings. Once approved:
-- commits on `feat/s04-brand`
-- push
-- PR against `main` (not merged)
-- the CI result added here
+- Branch `feat/s04-brand`, 7 commits on top of `main`, plus this report update.
+- PR: [#4](https://github.com/eriksher-dot/sherpartners-site/pull/4) against `main`. **Not merged**: Erik reviews and merges.
+- CI on PR #4: **success** (`e0752ad`, [run 46986918496](https://github.com/eriksher-dot/sherpartners-site/actions/runs/46986918496)).
+- Not deployed. Deployment happens only through the merge to `main` (`deploy.yml`).
