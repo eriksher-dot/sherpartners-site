@@ -48,7 +48,7 @@ The p95 stays at 60 fps even when throttled. The few long frames under throttlin
 |---|---|
 | `astro check` | 0 errors, 0 warnings, 0 hints (31 files) |
 | `astro build` | OK |
-| PR CI | see the PR |
+| PR CI (#3) | **pass** (26 s): npm ci, astro check, astro build, plaintext-email check |
 | Console / network | No errors and no 4xx responses (ET, EN) |
 | CLS | **0** on `/et/` and `/en/`, at 390×844 and at 1440×900 (`PerformanceObserver` `layout-shift`, buffered). The inline SVG has `width`/`height` attributes and `aspect-ratio: 496 / 298`. At 390 px it renders at 350 × 210 px. |
 | Horizontal scroll at 360 px | None (ET, EN) |
