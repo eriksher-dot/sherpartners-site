@@ -1,13 +1,13 @@
 import type { Dictionary } from './types';
 
-// Brief §8, shortened to mirror the approved Estonian reference (same structure, same cuts).
+// Landing-page copy is verbatim from docs/tasks/TASK-S02.md §4 (content v2).
 export const en: Dictionary = {
   htmlLang: 'en',
   ogLocale: 'en_GB',
   meta: {
-    homeTitle: 'SherPartners | Business Efficiency, Automation & Technology',
+    homeTitle: 'SherPartners | Business Process Optimisation, Automation & AI',
     homeDescription:
-      'We help businesses simplify processes, reduce repetitive work, and create value through automation, AI, data analytics, and modular software solutions.',
+      'We help businesses find where working time is lost, simplify processes, and apply automation and AI where they create real business value.',
     privacyTitle: 'Privacy notice | SherPartners',
     privacyDescription: 'How SherPartners handles personal data in connection with this website.',
   },
@@ -21,74 +21,82 @@ export const en: Dictionary = {
     eyebrow: 'Business Efficiency & Technology Partner',
     slogan: 'Stop doing busywork. Start creating value.',
     subtitle: 'Less routine. More value. Smarter businesses.',
-    body: 'We help businesses reduce repetitive manual work, simplify operations and apply modern technology, so people can focus on the work that creates real value.',
-    primaryCta: 'Let’s talk',
-    secondaryCta: 'Explore our services',
+    body: 'We help businesses identify inefficiencies, simplify workflows and apply technology to reduce repetitive manual work, giving people more time for work that creates real value. We start with the business need, not the technology.',
+    primaryCta: 'Discuss your business needs',
+    secondaryCta: 'Explore the assessment',
     imageAlt: 'Drawing: separate blocks joined into an organised system',
   },
   problem: {
     title: 'Your people are too valuable for busywork.',
     paragraphs: [
-      'Too much working time is spent on repetitive tasks, manual data handling, searching for information and preparing reports — processes that could be simplified or automated.',
-      'Not every task can — or should — be automated. But many can be handled more efficiently. We help find where technology can take over routine work, so people can focus on their expertise, decisions, customers and business growth.',
+      'In many businesses, valuable working hours are still spent on repetitive tasks: entering data, checking documents, searching for information, preparing reports and moving information between disconnected systems.',
+      'These activities may be necessary, but not all of them need to be done by hand. The problem is often not the people or their skills, but the way work is organised, and outdated processes and systems that no longer support the business.',
+      'SherPartners helps you find these opportunities and put the improvements into practice.',
     ],
-    tagline: 'We reduce routine, not human value.',
+    tagline: 'We reduce routine work, not the value of people.',
+  },
+  approach: {
+    title: 'Understand the problem first. Then choose the right solution.',
+    body: 'We do not assume that every business needs new software or artificial intelligence. Our work starts with the business need and ends with a practical outcome.',
+    cards: [
+      'Sometimes a process change is enough.',
+      'Sometimes systems need to be connected.',
+      'Sometimes automation or AI creates the greatest value.',
+    ],
   },
   services: {
     title: 'How we help your business',
-    intro:
-      'We combine business and technology expertise to identify and implement improvements that make organisations more efficient.',
     items: [
       {
         illustration: 'service-process',
         title: 'Business & Process Optimisation',
-        lead: 'Understand the problem before proposing the solution.',
-        body: 'We analyse needs and processes, involve the people who use them, and find ways to simplify how work gets done.',
+        body: 'We map business processes, identify bottlenecks and find opportunities to eliminate unnecessary work.',
         bullets: [
           'Business needs and problem analysis',
           'User and stakeholder interviews',
-          'Process mapping and bottleneck identification',
-          'Simplification and optimisation recommendations',
-          'Assessment of potential business impact',
+          'Process mapping',
+          'Identification of repetitive and duplicate work',
+          'Process simplification recommendations',
+          'Assessment of business impact',
         ],
       },
       {
         illustration: 'service-automation',
         title: 'AI & Intelligent Automation',
-        lead: 'Let technology take care of repetitive work.',
-        body: 'We apply AI and automation where they reduce manual effort and make existing systems more capable.',
+        body: 'We apply AI and automation where they reduce manual effort and make processes more reliable.',
         bullets: [
-          'AI opportunity and business-value assessment',
-          'Large language model (LLM) solutions and integrations',
-          'Document and unstructured-data processing',
-          'Intelligent workflow automation',
-          'AI assistants, and agents where appropriate',
+          'Automation of repetitive tasks',
+          'Document and data processing',
+          'System integration',
+          'AI-enabled workflows',
+          'Intelligent assistants and business tools',
+          'Human-in-the-loop workflows and approvals',
         ],
       },
       {
         illustration: 'service-solutions',
-        title: 'Digital Solutions: Build & Run',
-        lead: 'Build solutions that evolve with your business.',
-        body: 'We design and develop modular, API-based solutions, and keep them running and improving after launch.',
+        title: 'Digital Solutions & Software Development',
+        body: 'We build practical solutions based on real business needs and designed to work with your existing technology.',
         bullets: [
-          'Concepts, visual mock-ups and interactive prototypes',
-          'Proof of Concept (POC) before a larger investment',
-          'Modular architecture and API integrations',
-          'SaaS application development',
-          'Maintenance, monitoring and iterative development',
+          'Solution concepts and prototypes',
+          'Technical feasibility assessment',
+          'Proof of Concept (POC) development',
+          'Modular software development',
+          'API-based integrations',
+          'Application maintenance and evolution',
         ],
       },
       {
         illustration: 'service-data',
         title: 'Data Management & Analytics',
-        lead: 'Turn data into practical business value.',
-        body: 'We help businesses collect, manage, analyse and use their data for better decisions.',
+        body: 'We help businesses make their data structured, understandable and useful for decision-making.',
         bullets: [
-          'Data collection, processing and quality improvement',
-          'Data analysis and data mining',
-          'Business metrics and KPI design',
-          'Reusable reporting and presentation layers',
-          'Management views and decision support',
+          'Data collection and processing',
+          'Data quality assessment',
+          'Data analysis and pattern discovery',
+          'Business metrics and KPIs',
+          'Reusable reporting',
+          'Data visualisation and decision support',
         ],
       },
     ],
@@ -98,98 +106,118 @@ export const en: Dictionary = {
     title: 'Automation & Efficiency Assessment',
     subSlogan: 'Find the inefficiencies. Unlock the opportunities.',
     intro:
-      'Is your business spending too much time on work that technology could handle? We assess agreed business processes and identify where automation, system integration or AI could help — and which changes are likely to deliver the greatest value.',
-    stepsTitle: 'During the assessment',
+      'Is your business spending too much time on tasks that could be simplified or automated? The assessment identifies repetitive manual work, process bottlenecks and technology opportunities that could deliver measurable business value.',
+    stepsTitle: 'The assessment includes',
     steps: [
-      'We map selected processes and their objectives.',
-      'We talk to process owners and users.',
-      'We identify repetitive manual work, bottlenecks and unnecessary steps.',
-      'We assess opportunities for automation, data solutions and AI.',
-      'We prioritise opportunities by impact and feasibility.',
-      'We prepare recommendations and a next-step roadmap.',
+      'Mapping selected business processes.',
+      'Interviewing process owners and users.',
+      'Identifying repetitive tasks, bottlenecks and error-prone activities.',
+      'Evaluating automation and AI opportunities.',
+      'Comparing potential solutions by impact and complexity.',
+      'Preparing a prioritised action plan.',
     ],
-    deliverablesTitle: 'What you receive',
+    deliverablesTitle: 'You receive',
     deliverables: [
-      'An overview of the processes assessed and the issues found',
-      'Relevant automation and improvement opportunities',
-      'Justified AI use cases, where they exist',
+      'An overview of the current process',
+      'The inefficiencies identified',
+      'A list of automation opportunities',
+      'An initial estimate of time savings and business impact, with assumptions stated',
       'Prioritised recommendations',
-      'An initial estimate of time and cost savings, with assumptions and limitations stated',
-      'A recommended roadmap and, where appropriate, a next step',
+      'Suggested next steps',
     ],
     closing:
-      'The assessment is a paid, standalone service. Scope, deliverables and fee are agreed before work begins.',
-    cta: 'Request an assessment',
+      'The assessment is a standalone paid service, with no obligation to commission a follow-on development project. Scope and fee are agreed before work begins.',
+    cta: 'Request an assessment proposal',
     mailSubject: 'Assessment proposal',
   },
   process: {
-    title: 'From idea to working solution',
-    intro:
-      'We work in stages: we test important assumptions early and make larger investments only once value and feasibility are clear.',
+    title: 'From business problem to working solution.',
     steps: [
       {
         title: 'Understand',
-        body: 'We clarify the business problem, user needs, existing processes and constraints.',
+        body: 'We explore the business challenge, current processes and users’ actual needs.',
+      },
+      {
+        title: 'Assess',
+        body: 'We identify opportunities, evaluate their impact and prioritise the most valuable next steps.',
       },
       {
         title: 'Validate',
-        body: 'A concept, a visual mock-up and, where appropriate, a Proof of Concept before a larger investment.',
+        body: 'Where appropriate, we build a prototype or Proof of Concept to test the solution before a larger investment.',
       },
       {
-        title: 'Build',
-        body: 'A modular, extensible solution focused on the functionality that matters.',
-      },
-      {
-        title: 'Evolve',
-        body: 'We maintain and improve the solution based on user feedback and changing needs.',
+        title: 'Implement & evolve',
+        body: 'We put the agreed solution into use and keep improving it where needed.',
       },
     ],
-    tagline: 'Every next step is driven by a real need and a clear rationale.',
   },
-  technology: {
-    title: 'Technology should work for business.',
-    body: 'When designing solutions, we take relevant European Union and European Economic Area data protection, security and regulatory requirements into account. Specific requirements and responsibilities are defined in the context of each project.',
-    points: [
-      'Modular and API-based systems',
-      'Practical applications of AI and large language models',
-      'Intelligent automation',
-      'Data-driven analysis and decision support',
-      'Reusable software components',
-      'Secure data management and integration architecture',
+  examples: {
+    title: 'What kind of problems can be solved?',
+    intro:
+      'These are illustrative situations, not client stories. The actual solution and its impact are established during the assessment.',
+    labels: { situation: 'Situation', solution: 'Possible solution', measure: 'What we measure' },
+    items: [
+      {
+        title: 'Manual processing of supplier invoices',
+        situation:
+          'Invoices arrive by e-mail as PDFs. An employee enters the data by hand and checks it against the order and the goods received.',
+        solution:
+          'Invoices are collected in one mailbox, the required fields are extracted automatically and checked against rules. Exceptions go to a person, who approves the final entry.',
+        measure: 'processing time per invoice, share of invoices needing manual review, number of errors.',
+      },
+      {
+        title: 'The same order in several systems',
+        situation:
+          'An order arrives by e-mail or as an Excel file and is entered into the accounting software and a separate stock spreadsheet.',
+        solution:
+          'The order data is captured once and passed between systems through an interface or a file exchange. The existing system does not need to be replaced.',
+        measure: 'entries per order, processing time, orders needing correction.',
+      },
+      {
+        title: 'A management report built by hand',
+        situation:
+          'Every month, data is pulled together from several Excel files. The report takes days to prepare and depends on one person.',
+        solution:
+          'The data is combined automatically into one view that updates itself. People spend their time on analysis, not copying.',
+        measure: 'time to produce the report, how current the data is, dependence on one person.',
+      },
     ],
   },
   why: {
     title: 'Why SherPartners?',
+    intro:
+      'We take relevant European Union and European Economic Area data protection and security requirements into account. Specific requirements and responsibilities are agreed for each project.',
     items: [
       {
         title: 'Business first',
-        body: 'We start with the business problem, not a technology solution.',
+        body: 'We do not introduce technology for its own sake. We start with the business problem and the desired outcome.',
       },
       {
-        title: 'Focus on real value',
-        body: 'We assess opportunities in terms of time, cost, operations and business impact.',
+        title: 'Practical and measurable',
+        body: 'We focus on the actual impact on working time, manual effort, errors and process performance.',
       },
       {
-        title: 'Validate before larger investment',
-        body: 'Where it makes sense, we test assumptions with a prototype or Proof of Concept.',
+        title: 'Sensible investment',
+        body: 'We prefer small, validated steps over large and uncertain development projects.',
       },
       {
-        title: 'Choose the right technology',
-        body: 'We start from the problem and do not tie the solution to one platform without good reason.',
+        title: 'Technology independent',
+        body: 'We choose solutions based on business needs, existing systems and future requirements.',
       },
       {
-        title: 'A partner throughout the lifecycle',
-        body: 'From analysis and development through to management and continuous improvement.',
+        title: 'People and their potential',
+        body: 'Technology should remove unnecessary work and give people more room to apply their skills and experience.',
       },
     ],
   },
   contact: {
-    title: 'Let’s create more value together.',
-    body: 'Are there processes in your business that take too much time? Or would you like to evaluate a new digital solution before a larger investment? Tell us what you are trying to achieve, and we will help find a sensible place to start.',
-    cta: 'Contact SherPartners',
+    title: 'Start with one question: where is your business losing time?',
+    body: 'If your business has processes that take too long or require repetitive manual work, let’s talk about them. A first conversation helps establish whether process analysis or automation could create meaningful value.',
+    cta: 'Get in touch',
     emailFallback: 'erik [at] sher.com',
   },
   footer: {
+    positioning: 'Business Efficiency & Technology Partner',
     services: 'Services',
     assessment: 'Assessment',
     contact: 'Contact',

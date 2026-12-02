@@ -21,7 +21,9 @@ export type PageKey = keyof typeof pagePaths;
 
 /** Section anchors are identical in both locales so the language switch can keep them. */
 export const anchors = {
+  approach: 'approach',
   services: 'services',
   assessment: 'assessment',
+  examples: 'examples',
   contact: 'contact',
 } as const;

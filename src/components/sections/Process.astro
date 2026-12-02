@@ -10,10 +10,7 @@ const d = t(Astro.props.locale).process;
 ---
 
 <section class="container process" aria-labelledby="process-title">
-  <div class="intro">
-    <h2 id="process-title" class="h2">{d.title}</h2>
-    <p class="text-2">{d.intro}</p>
-  </div>
+  <h2 id="process-title" class="h2">{d.title}</h2>
   <ol class="steps">
     {
       d.steps.map((s, i) => (
@@ -27,7 +24,6 @@ const d = t(Astro.props.locale).process;
       ))
     }
   </ol>
-  <p class="tagline mono">{d.tagline}</p>
 </section>
 
 <style>
@@ -38,24 +34,31 @@ const d = t(Astro.props.locale).process;
     gap: 40px;
   }
 
-  .intro {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+  h2 {
     max-width: 720px;
   }
 
   .steps {
     list-style: none;
     padding: 0;
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 32px;
   }
 
+  @media (min-width: 560px) {
+    .steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 900px) {
+    .steps {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
   .step {
-    flex: 1 1 220px;
-    min-width: 0;
     margin: 0;
     border-top: 2px solid var(--color-text);
     padding-top: 20px;
@@ -79,9 +82,5 @@ const d = t(Astro.props.locale).process;
 
   .small {
     font-size: var(--text-small);
-  }
-
-  .tagline {
-    font-size: 15px;
   }
 </style>
