@@ -1,0 +1,26 @@
+---
+/**
+ * Compact horizontal lockup (TASK-S04 §2a), inlined from public/brand/ so the
+ * wordmark renders in the page's Manrope. Decorative: the caller provides the
+ * accessible name. Size it by height only; width follows the viewBox.
+ */
+import color from '../../../public/brand/sherpartners_logo_compact_color.svg?raw';
+import { inlineDecorativeSvg } from '../../lib/inlineSvg';
+
+interface Props {
+  class?: string;
+}
+
+const svg = inlineDecorativeSvg(color, ['logo', Astro.props.class].filter(Boolean).join(' '));
+---
+
+<Fragment set:html={svg} />
+
+<style>
+  :global(.logo) {
+    display: block;
+    width: auto;
+    aspect-ratio: 580 / 216;
+    overflow: visible;
+  }
+</style>

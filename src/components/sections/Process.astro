@@ -2,6 +2,7 @@
 import type { Locale } from '../../config';
 import { t } from '../../content/i18n';
 import SectionLabel from '../SectionLabel.astro';
+import ProcessModule from '../brand/ProcessModule.astro';
 
 interface Props {
   locale: Locale;
@@ -19,9 +20,7 @@ const d = t(Astro.props.locale).process;
     {
       d.steps.map((s, i) => (
         <li class:list={['step', { last: i === d.steps.length - 1 }]}>
-          <p class="num mono" aria-hidden="true">
-            {String(i + 1).padStart(2, '0')}
-          </p>
+          <ProcessModule step={(i + 1) as 1 | 2 | 3 | 4} />
           <h3>{s.title}</h3>
           <p class="text-2 small">{s.body}</p>
         </li>
@@ -75,10 +74,8 @@ const d = t(Astro.props.locale).process;
     border-top-color: var(--color-accent);
   }
 
-  .num {
-    margin-bottom: 8px;
-    font-size: var(--text-label);
-    color: var(--color-muted);
+  .step :global(.module) {
+    margin-bottom: 12px;
   }
 
   h3 {

@@ -1,17 +1,20 @@
 ---
-import '@fontsource/inter/latin-400.css';
-import '@fontsource/inter/latin-ext-400.css';
-import '@fontsource/inter/latin-500.css';
-import '@fontsource/inter/latin-ext-500.css';
-import '@fontsource/inter/latin-600.css';
-import '@fontsource/inter/latin-ext-600.css';
-import '@fontsource/inter/latin-700.css';
-import '@fontsource/inter/latin-ext-700.css';
-import '@fontsource/ibm-plex-mono/latin-400.css';
-import '@fontsource/ibm-plex-mono/latin-ext-400.css';
-import '@fontsource/ibm-plex-mono/latin-500.css';
-import '@fontsource/ibm-plex-mono/latin-ext-500.css';
+import '@fontsource/manrope/latin-400.css';
+import '@fontsource/manrope/latin-ext-400.css';
+import '@fontsource/manrope/latin-500.css';
+import '@fontsource/manrope/latin-ext-500.css';
+import '@fontsource/manrope/latin-600.css';
+import '@fontsource/manrope/latin-ext-600.css';
+import '@fontsource/manrope/latin-700.css';
+import '@fontsource/manrope/latin-ext-700.css';
+import '@fontsource/manrope/latin-800.css';
+import '@fontsource/manrope/latin-ext-800.css';
 import '../styles/global.css';
+// Preload the latin files used above the fold so the swap normally happens before first paint.
+import manrope400 from '@fontsource/manrope/files/manrope-latin-400-normal.woff2?url';
+import manrope500 from '@fontsource/manrope/files/manrope-latin-500-normal.woff2?url';
+import manrope600 from '@fontsource/manrope/files/manrope-latin-600-normal.woff2?url';
+import manrope700 from '@fontsource/manrope/files/manrope-latin-700-normal.woff2?url';
 
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
@@ -38,6 +41,11 @@ const otherLocale: Locale = locale === 'et' ? 'en' : 'et';
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    {
+      [manrope400, manrope500, manrope600, manrope700].map((href) => (
+        <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
+      ))
+    }
     <meta name="description" content={description} />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -54,7 +62,7 @@ const otherLocale: Locale = locale === 'et' ? 'en' : 'et';
     <meta property="og:locale" content={d.ogLocale} />
     <meta property="og:locale:alternate" content={t(otherLocale).ogLocale} />
     <meta name="twitter:card" content="summary" />
-    <meta name="theme-color" content="#F7F7F4" />
+    <meta name="theme-color" content="#F5F4EF" />
   </head>
   <body>
     <a class="skip-link" href="#main">{d.a11y.skipLink}</a>

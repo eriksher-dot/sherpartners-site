@@ -1,5 +1,59 @@
 @import './tokens.css';
 
+/* Metric-matched fallback for Manrope (TASK-S04 §10, CLS 0): Arial scaled per
+   weight so text wraps the same before and after the web font swaps in.
+   Values measured in Chrome over the ET page text; Arial has only regular and bold. */
+@font-face {
+  font-family: 'Manrope Fallback';
+  font-weight: 400;
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans');
+  size-adjust: 102.2%;
+  ascent-override: 104.3%;
+  descent-override: 29.4%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Manrope Fallback';
+  font-weight: 500;
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans');
+  size-adjust: 104.1%;
+  ascent-override: 102.4%;
+  descent-override: 28.8%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Manrope Fallback';
+  font-weight: 600;
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold');
+  size-adjust: 98.7%;
+  ascent-override: 108.0%;
+  descent-override: 30.4%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Manrope Fallback';
+  font-weight: 700;
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold');
+  size-adjust: 100.5%;
+  ascent-override: 106.1%;
+  descent-override: 29.9%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Manrope Fallback';
+  font-weight: 800;
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold');
+  size-adjust: 100.5%;
+  ascent-override: 106.1%;
+  descent-override: 29.9%;
+  line-gap-override: 0%;
+}
+
+
 *,
 *::before,
 *::after {
@@ -54,8 +108,9 @@ a {
   color: var(--color-text);
 }
 
+/* Links stay Graphite (Steel Blue text is 4.28:1 on the page); hover thickens the underline. */
 a:hover {
-  color: var(--color-accent);
+  text-decoration-thickness: 2px;
 }
 
 :focus-visible {
@@ -75,8 +130,15 @@ a:hover {
   padding-inline: var(--gutter);
 }
 
-.mono {
-  font-family: var(--font-mono);
+/* Label style (section labels, eyebrows, row labels, language switch):
+   Manrope 600 uppercase with wide tracking, like the logo descriptor. */
+.label {
+  font-size: var(--text-eyebrow);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-muted);
 }
 
 .h2 {
@@ -114,7 +176,8 @@ a:hover {
   border-radius: var(--radius);
 }
 
-.btn:hover {
+.btn:hover,
+.btn:active {
   background: var(--color-accent-hover);
   color: var(--color-on-accent);
 }
@@ -160,7 +223,7 @@ a:hover {
 }
 
 .ticks::before {
-  --tick: rgb(23 25 28 / 0.35);
+  --tick: var(--color-tick);
   --tick-h: linear-gradient(var(--tick), var(--tick));
   content: '';
   position: absolute;

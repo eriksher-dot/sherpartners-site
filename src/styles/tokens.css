@@ -1,31 +1,40 @@
-/* Design tokens (brief §10 + variant A reference). Change values here, not in components. */
+/* Design tokens (Brand Identity v1.0, TASK-S04 §3–4). Change values here, not in components. */
 :root {
-  /* Colour */
-  --color-bg: #f7f7f4;
-  --color-surface: #ffffff;
-  --color-text: #17191c;
-  --color-text-strong-2: #3b3f45; /* hero subtitle */
-  --color-text-2: #4a4e55; /* body copy on light */
-  --color-muted: #666b73; /* labels, footer */
-  --color-separator: #9a9ea5; /* decorative only */
-  --color-line: #d9dad6;
-  --color-accent: #315ceb;
-  --color-accent-hover: #2549c4;
-  --color-on-accent: #ffffff;
+  /* Brand palette (Brand Identity v1.0). Only these four hues plus white. */
+  --sp-graphite: #1f2a35;
+  --sp-steel-blue: #4a7a8c;
+  --sp-technical-grey: #c9d1d6;
+  --sp-architectural-white: #f5f4ef;
 
-  /* Dark band */
-  --color-dark-bg: #17191c;
-  --color-dark-text: #f7f7f4;
-  --color-dark-text-2: #c9cbcf;
-  --color-dark-muted: #b4b7bc;
-  --color-dark-line: #3a3d42;
+  /* Colour roles. Secondary text = Graphite mixed towards Architectural White
+     (percent of white in brackets); every text colour is >= 4.5:1 on bg and surface. */
+  --color-bg: var(--sp-architectural-white);
+  --color-surface: #ffffff;
+  --color-text: var(--sp-graphite); /* 13.2:1 on bg */
+  --color-text-strong-2: #343e48; /* 10 %, 9.9:1 on bg, hero subtitle */
+  --color-text-2: #4a525a; /* 20 %, 7.2:1 on bg, body copy */
+  --color-muted: #5f676d; /* 30 %, 5.2:1 on bg, labels, footer */
+  --color-separator: #8a8f92; /* 50 %, decorative only (aria-hidden) */
+  --color-line: var(--sp-technical-grey);
+  --color-accent: var(--sp-steel-blue); /* never body-size text on light: 4.28:1 */
+  --color-accent-hover: var(--sp-graphite);
+  --color-on-accent: #ffffff; /* 4.72:1 on Steel Blue */
+  --color-tick: rgb(31 42 53 / 0.35); /* Graphite 35 % */
+
+  /* Dark band (Graphite). Text = Architectural White mixed towards Graphite.
+     Steel Blue is never text here (3.09:1). */
+  --color-dark-bg: var(--sp-graphite);
+  --color-dark-text: var(--sp-architectural-white); /* 13.2:1 */
+  --color-dark-text-2: #e0e0dc; /* 10 % Graphite, 11.0:1 */
+  --color-dark-muted: #c0c2c0; /* 25 % Graphite, 8.1:1 */
+  --color-dark-line: #4c545c; /* decorative rule */
 
   /* Type */
-  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --font-sans: 'Manrope', 'Manrope Fallback', Arial, sans-serif;
   --text-base: 17px;
   --text-small: 16px;
   --text-label: 14px;
+  --text-eyebrow: 13px; /* uppercase label style, matches the logo descriptor */
   --text-h1: clamp(36px, 6.4vw, 56px);
   --text-h2: clamp(28px, 4.4vw, 38px);
   --text-h2-lg: clamp(30px, 4.8vw, 42px);
