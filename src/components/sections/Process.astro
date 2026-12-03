@@ -1,8 +1,7 @@
 ---
 import type { Locale } from '../../config';
 import { t } from '../../content/i18n';
-import SectionLabel from '../SectionLabel.astro';
-import ProcessModule from '../brand/ProcessModule.astro';
+import SectionHead from '../SectionHead.astro';
 
 interface Props {
   locale: Locale;
@@ -13,14 +12,17 @@ const d = t(Astro.props.locale).process;
 
 <section class="container process" aria-labelledby="process-title">
   <div class="head">
-    <SectionLabel locale={Astro.props.locale} section="process" />
-    <h2 id="process-title" class="h2">{d.title}</h2>
+    <SectionHead locale={Astro.props.locale} section="process">
+      <h2 id="process-title" class="h2">{d.title}</h2>
+    </SectionHead>
   </div>
   <ol class="steps">
     {
       d.steps.map((s, i) => (
         <li class:list={['step', { last: i === d.steps.length - 1 }]}>
-          <ProcessModule step={(i + 1) as 1 | 2 | 3 | 4} />
+          <span class="step-number" aria-hidden="true">
+            {String(i + 1).padStart(2, '0')}
+          </span>
           <h3>{s.title}</h3>
           <p class="text-2 small">{s.body}</p>
         </li>
@@ -38,9 +40,6 @@ const d = t(Astro.props.locale).process;
   }
 
   .head {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
     max-width: 720px;
   }
 
@@ -74,8 +73,16 @@ const d = t(Astro.props.locale).process;
     border-top-color: var(--color-accent);
   }
 
-  .step :global(.module) {
-    margin-bottom: 12px;
+  /* Display-size Steel Blue (4.28:1 on the page, large-text threshold 3:1).
+     The order is carried by the <ol>; the number is decorative. */
+  .step-number {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 64px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--color-accent);
   }
 
   h3 {
