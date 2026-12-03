@@ -218,6 +218,6 @@ The PNGs are quantised to 128 colours to keep the repo small (2.1 MB total).
 ## Delivery
 
 - Branch `feat/s04-brand`, 7 commits on top of `main`, plus this report update.
-- PR: [#4](https://github.com/eriksher-dot/sherpartners-site/pull/4) against `main`. **Not merged**: Erik reviews and merges.
+- PR: [#4](https://github.com/eriksher-dot/sherpartners-site/pull/4) against `main`. **Merged 2026-12-03 00:37 (Tallinn time), CI passed.**
 - CI on PR #4: **success** (`e0752ad`, [run 46986918496](https://github.com/eriksher-dot/sherpartners-site/actions/runs/46986918496)).
-- Not deployed. Deployment happens only through the merge to `main` (`deploy.yml`).
+- **Deployed 2026-12-03 01:02 (Tallinn time)** by the merge to `main`: `Deploy to GitHub Pages` [run 46990768909](https://github.com/eriksher-dot/sherpartners-site/actions/runs/46990768909) succeeded on `79c4912`. Verified 2026-12-03: https://sherpartners.ee/et/ serves the S04 build (process modules inlined, `last-modified` 2026-12-03 01:02:30 Tallinn time).
