@@ -165,6 +165,11 @@ a:hover {
   border-bottom: 1px solid var(--color-line);
 }
 
+/* Technical Grey band (W-21). On it, labels use --color-text-2: --color-muted fails (3.72:1). */
+.band-grey {
+  background: var(--sp-technical-grey);
+}
+
 .btn {
   display: inline-block;
   background: var(--color-accent);

@@ -1,7 +1,7 @@
 ---
 import { anchors, type Locale } from '../../config';
 import { t } from '../../content/i18n';
-import SectionLabel from '../SectionLabel.astro';
+import SectionHead from '../SectionHead.astro';
 
 interface Props {
   locale: Locale;
@@ -10,15 +10,18 @@ interface Props {
 const d = t(Astro.props.locale).approach;
 ---
 
-<section id={anchors.approach} class="container approach" aria-labelledby="approach-title">
-  <div class="text">
-    <SectionLabel locale={Astro.props.locale} section="approach" />
-    <h2 id="approach-title" class="h2">{d.title}</h2>
-    <p class="text-2">{d.body}</p>
+<section id={anchors.approach} class="band-grey" aria-labelledby="approach-title">
+  <div class="container approach">
+    <div class="text">
+      <SectionHead locale={Astro.props.locale} section="approach" tone="grey">
+        <h2 id="approach-title" class="h2">{d.title}</h2>
+        <p class="text-2">{d.body}</p>
+      </SectionHead>
+    </div>
+    <ul class="cards">
+      {d.cards.map((c) => <li class="ticks">{c}</li>)}
+    </ul>
   </div>
-  <ul class="cards">
-    {d.cards.map((c) => <li class="ticks">{c}</li>)}
-  </ul>
 </section>
 
 <style>
@@ -33,9 +36,6 @@ const d = t(Astro.props.locale).approach;
   .text {
     flex: 1 1 420px;
     min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
   }
 
   .cards {
