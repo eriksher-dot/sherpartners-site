@@ -152,6 +152,7 @@ Screenshots use `prefers-reduced-motion: reduce` (hero in its end state) and wer
 ## Open issues
 
 1. **`404.astro` has no footer.** It is a standalone, bilingual page that doesn't use `BaseLayout` or `SiteFooter`, so there was no footer to darken. TASK-S06 §3 lists 404 among the footer pages. Adding one would mean choosing a locale for a bilingual page and loading the logo and footer there, which is a layout change outside this task's three items. **Erik to decide:** leave 404 without a footer, or add one in a follow-up.
+   - **Decided 2026-12-03: 404 stays without a footer (standalone bilingual page).**
 2. `SectionLabel` still exists as its own component but is now used only by `SectionHead`. It is kept separate because it is small and has its own tone styles.
 
 ## Delivery
