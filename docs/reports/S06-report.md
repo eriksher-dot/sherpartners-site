@@ -26,7 +26,7 @@
 | `src/components/brand/Logo.astro` | `variant: 'color' \| 'mono-white'` (default `color`) |
 | `src/components/SiteFooter.astro` | Graphite band, mono-white logo, dark tokens, dark focus ring, 48 px padding, no top border |
 | `src/layouts/BaseLayout.astro` | Dropped the unused `latin-ext-800` import (see "Font") |
-| `docs/reports/S06-report.md`, `docs/reports/s06/` | This report, 6 screenshots (685 KB) |
+| `docs/reports/S06-report.md`, `docs/reports/s06/` | This report, 6 screenshots (686 KB) |
 
 Also on this branch: `docs: add CLAUDE.md, decisions copy and TASK-S06` and a fix to the S04 report (PR #4 merged 2026-12-03 00:37, deployed 01:02, verified on sherpartners.ee).
 
@@ -74,7 +74,11 @@ Module 04 on the Graphite band sits on its Architectural White tile. The **tile*
 
 ## Dark footer (§3)
 
-Measured on `/et/` at 1440: background `rgb(31, 42, 53)`, top border 0, padding 48 px, logo fill `#FFFFFF` (mono-white compact lockup, 36 px), positioning line and links `--color-dark-text-2`, copyright `--color-dark-muted`, hover `--color-dark-text` plus the global thicker underline. Focus ring on a footer link (keyboard): `rgb(245, 244, 239) solid 3px`. The visually hidden "SherPartners · " stays.
+Measured on `/et/` at 1440: background `rgb(31, 42, 53)`, top border 0, padding 48 px, logo fill `#FFFFFF` (mono-white compact lockup, at header size: see below), positioning line and links `--color-dark-text-2`, copyright `--color-dark-muted`, hover `--color-dark-text` plus the global thicker underline. Focus ring on a footer link (keyboard): `rgb(245, 244, 239) solid 3px`. The visually hidden "SherPartners · " stays.
+
+Footer logo 36 → 48/40 px (W-17 updated 2026-12-03).
+
+Header and footer share one token, `--logo-h` in `tokens.css`: 48 px, and 40 px in the existing `max-width: 640px` block, which is the header's former breakpoint. `SiteHeader` and `SiteFooter` both use `height: var(--logo-h)`, so the two cannot drift apart. Measured header and footer logo heights (ET, EN, privacy ET/EN): 40 px at 320, 390 and 640 px, and 48 px at 641 and 1440 px. No horizontal scroll and no footer element outside the container at any of these widths. The full §5 browser checks were re-run after the change (scroll, CLS 0, hero CTA, ids, external requests, console) and all pass. The footer screenshot was replaced.
 
 The footer is present and dark on `/et/`, `/en/`, `/et/privaatsus/` and `/en/privacy/`, with no horizontal scroll at any tested width. **`/404.html` has no footer**: see "Open issues".
 
@@ -132,12 +136,12 @@ Run locally on 2026-12-03 against `astro preview` of the production build, in Ch
 | Symbol integrity | `cmp` identical, see "Module derivation" |
 | ™ / ® | none in `src/` or `dist/` |
 
-## Screenshots (`docs/reports/s06/`, 685 KB total, 64-colour PNG)
+## Screenshots (`docs/reports/s06/`, 686 KB total, 64-colour PNG)
 
 - [ET full page, 1440 (scaled 50 %)](s06/s06-et-1440-full.png)
 - [ET full page, 390 (scaled 75 %)](s06/s06-et-390-full.png)
 - [Section head at 360 (Approach, grey band): module above the label](s06/s06-et-360-section-head.png)
-- [Dark footer, 1440](s06/s06-et-1440-footer.png)
+- [Dark footer, 1440, logo 48 px](s06/s06-et-1440-footer.png)
 - [Grey band, 1440](s06/s06-et-1440-grey-band.png)
 - [Process numbers, 1440](s06/s06-et-1440-process-numbers.png)
 

@@ -1,4 +1,4 @@
-<!-- Copy of SherPartners_Website_Decisions_v1.md from the owner's claude.ai project (master). Synced 2026-12-03 (W-21, TASK-S06). Do not edit here; update the master and re-copy. -->
+<!-- Copy of SherPartners_Website_Decisions_v1.md from the owner's claude.ai project (master). Synced 2026-12-03 (W-17 footer logo, W-21). Do not edit here; update the master and re-copy. -->
 
 # SherPartners website — decisions v1
 
@@ -32,11 +32,11 @@
 | W-14 | **No price and no fixed assessment scope on the site yet.** Publish scope and price together once the package has been tested in the first sales conversations. | §4 commercial handling |
 | W-15 | **No "About" section yet.** | — |
 | W-16 | **Brand identity v1.0 adopted** (package, see Precedence): S symbol (locked), Manrope only, palette Graphite `#1F2A35`, Steel Blue `#4A7A8C` (accent), Technical Grey `#C9D1D6`, Architectural White `#F5F4EF`. Button hover = Graphite (on the dark band: light hover). No Steel Blue text on Graphite, no Steel Blue body-size text. Implemented in `claude/TASK-S04.md`. | §10 |
-| W-17 | **Compact lockup on the site:** the approved horizontal logo **without the descriptor line**, wordmark centred on the symbol (y 91 → 128.7, symbol byte-identical). Header 48 px desktop / 40 px mobile, footer 36 px. The full lockup with "BUSINESS & TECHNOLOGY EFFICIENCY" is not used on the site. | — |
+| W-17 | **Compact lockup on the site:** the approved horizontal logo **without the descriptor line**, wordmark centred on the symbol (y 91 → 128.7, symbol byte-identical). Header and footer 48 px desktop / 40 px mobile (footer raised from 36 px on 2026-12-03 so the wordmark stays legible on the dark footer, W-21). The full lockup with "BUSINESS & TECHNOLOGY EFFICIENCY" is not used on the site. | — |
 | W-18 | **Hero self-drawing animation stays** (one-time, reduced-motion respected), overriding the package README's "avoid decorative animation". | — |
 | W-19 | **Site illustrations recoloured** to the brand palette; geometry unchanged; stale C2PA records removed. Dynamic modules 01–04 used only in "How we work", at ≥ 72 px. Favicon = locked S symbol (faint on dark browser tabs: accepted). Faint construction lines (1.40:1): accepted. | §9 |
 | W-20 | **EN positioning text = "Business & Technology Efficiency Partner"** (matches the logo descriptor). ET "Äri- ja tehnoloogiaefektiivsuse partner" unchanged. | §1 |
-| W-21 | **Stronger brand system (S05 choice, 2026-12-03): candidates 1 + 2 + 3 together**, as on the canvas artboard "1 + 2 + 3 koos". (1) Dynamic modules 01–08 next to each section heading, 80 px, above the heading on narrow screens; 05–08 derived in the repo from 04 (number only); module 04 on an Architectural White tile on the dark band; section labels drop their number; process steps use large Manrope 800 Steel Blue numbers instead of modules. (2) Dark Graphite footer with the mono-white compact logo. (3) Approach on a Technical Grey band; labels there use `--color-text-2`. Candidate 4 (✓ module) not taken. Supersedes W-19's "modules 01–04 only in How we work". Implemented in `TASK-S06`. | — |
+| W-21 | **Stronger brand system (S05 choice, 2026-12-03): candidates 1 + 2 + 3 together**, as on the canvas artboard "1 + 2 + 3 koos". (1) Dynamic modules 01–08 next to each section heading, 80 px, above the heading on narrow screens; 05–08 derived in the repo from 04 (number only); module 04 on an Architectural White tile on the dark band; section labels drop their number; process steps use large Manrope 800 Steel Blue numbers instead of modules. (2) Dark Graphite footer with the mono-white compact logo. (3) Approach on a Technical Grey band; labels there use `--color-text-2`. Candidate 4 (✓ module) not taken. Supersedes W-19's "modules 01–04 only in How we work". Implemented in `TASK-S06`. **404 page stays without a footer** (standalone bilingual page; decided 2026-12-03). | — |
 
 ## Open
 
@@ -52,17 +52,18 @@
      - With modules, the section labels drop their number ("—— Lähenemine") so the number appears once.
      - On the Technical Grey band, `--color-muted` labels fail AA (3.72:1); the mock-up uses `--color-text-2` (5.13:1).
 2. **Repo hygiene:** add `CLAUDE.md` at the repo root (key rules and pointers) and a copy of this file as `docs/decisions.md`, so Claude Code sees the decisions automatically. Future tasks: keep report screenshots small or uncommitted (S04 added ~2.4 MB; the repo is public).
-   - **2026-12-03: both files exist** in the local repo folder; `docs/decisions.md` re-copied with W-21. Not yet committed: TASK-S06 §7 commits them in its branch.
+   - **2026-12-03: done.** Both files committed in PR #5 (`dbcdd9b`). After each change to this file, re-copy it to `docs/decisions.md` (in the open PR if there is one, else in a small PR).
 3. Erik: consider adding to the claude.ai project instructions: "At the start of each chat, read SherPartners_Website_Decisions_v1.md and list the open items that are due."
 4. Before marketing: legal details (W-05), finalised privacy notice, domain e-mail (e.g. `info@sherpartners.ee`).
 5. Later: contact form, assessment pricing and scope (W-14), About section, analytics (privacy-friendly, only with a consent assessment).
 6. Brand: trademark clearance (separate legal workstream; never show ™/®); outlined-text logo exports before print or wider commercial use (guidelines §6–7).
+7. ~~Footer logo size~~ **Decided 2026-12-03:** footer logo = header size (W-17), done in PR #5.
 
 ## Status
 
 - TASK-S01 (Astro site, variant A): merged, live.
 - TASK-S02 (content v2): merged, live.
 - TASK-S03 (section labels, corner ticks, big statement, hero animation): merged, live.
-- TASK-S04 (brand identity v1.0): PR #4 merged 2026-12-03, live.
+- TASK-S04 (brand identity v1.0): PR #4 merged 2026-12-03 00:37, deployed 01:02, live.
 - S05 (brand system, stronger use): mock-up on the canvas; choice 1 + 2 + 3 (W-21).
-- TASK-S06 (implement W-21): ready, waiting for Claude Code's plan and Erik's go.
+- TASK-S06 (implement W-21): PR #5 reviewed 2026-12-03; footer logo size (W-17) and this file's copy added to the same PR; waiting for Erik's merge.
