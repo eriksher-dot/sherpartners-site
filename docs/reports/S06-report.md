@@ -161,4 +161,5 @@ Screenshots use `prefers-reduced-motion: reduce` (hero in its end state) and wer
 
 ## Delivery
 
-- Branch `feat/s06-brand-system`, PR [#5](https://github.com/eriksher-dot/sherpartners-site/pull/5) against `main`. **Not merged**: Erik reviews and merges. Merging deploys.
+- Branch `feat/s06-brand-system`, PR [#5](https://github.com/eriksher-dot/sherpartners-site/pull/5) against `main`.
+- **PR #5 merged 2026-12-03 10:04, deployed 10:05 ([run 47063280361](https://github.com/eriksher-dot/sherpartners-site/actions/runs/47063280361)), live ET/EN verified at 1440 and 390 px.** (Tallinn time.)
