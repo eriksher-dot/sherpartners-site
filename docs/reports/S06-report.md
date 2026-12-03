@@ -119,7 +119,7 @@ Run locally on 2026-12-03 against `astro preview` of the production build, in Ch
 |---|---|
 | `npm run check` | 0 errors, 0 warnings, 0 hints |
 | `npm run build` | all pages, 0 warnings |
-| CI on the PR | see PR (filled in after the run) |
+| CI on the PR | **success** on `f11e621` ([run 47059846810](https://github.com/eriksher-dot/sherpartners-site/actions/runs/47059846810)) |
 | AA contrast | table above, all pass |
 | Horizontal scroll | 0 on `/et/`, `/en/`, `/et/privaatsus/`, `/en/privacy/`, `/404.html` at 320, 360, 390, 1024, 1440 |
 | Module position | left at 1024/1440, above at 320/360/390 (ET, EN) |
@@ -153,3 +153,7 @@ Screenshots use `prefers-reduced-motion: reduce` (hero in its end state) and wer
 
 1. **`404.astro` has no footer.** It is a standalone, bilingual page that doesn't use `BaseLayout` or `SiteFooter`, so there was no footer to darken. TASK-S06 §3 lists 404 among the footer pages. Adding one would mean choosing a locale for a bilingual page and loading the logo and footer there, which is a layout change outside this task's three items. **Erik to decide:** leave 404 without a footer, or add one in a follow-up.
 2. `SectionLabel` still exists as its own component but is now used only by `SectionHead`. It is kept separate because it is small and has its own tone styles.
+
+## Delivery
+
+- Branch `feat/s06-brand-system`, PR [#5](https://github.com/eriksher-dot/sherpartners-site/pull/5) against `main`. **Not merged**: Erik reviews and merges. Merging deploys.
