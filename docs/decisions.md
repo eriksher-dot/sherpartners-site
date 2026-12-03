@@ -1,4 +1,4 @@
-<!-- Copy of SherPartners_Website_Decisions_v1.md from the owner's claude.ai project (master). Synced 2026-12-03 (W-17 footer logo, W-21). Do not edit here; update the master and re-copy. -->
+<!-- Copy of SherPartners_Website_Decisions_v1.md from the owner's claude.ai project (master). Synced 2026-12-03 (S06 live). Do not edit here; update the master and re-copy. -->
 
 # SherPartners website — decisions v1
 
@@ -57,7 +57,7 @@
 4. Before marketing: legal details (W-05), finalised privacy notice, domain e-mail (e.g. `info@sherpartners.ee`).
 5. Later: contact form, assessment pricing and scope (W-14), About section, analytics (privacy-friendly, only with a consent assessment).
 6. Brand: trademark clearance (separate legal workstream; never show ™/®); outlined-text logo exports before print or wider commercial use (guidelines §6–7).
-7. ~~Footer logo size~~ **Decided 2026-12-03:** footer logo = header size (W-17), done in PR #5.
+7. ~~Footer logo size~~ **Decided 2026-12-03:** footer logo = header size (W-17), live since 2026-12-03 10:05.
 
 ## Status
 
@@ -66,4 +66,4 @@
 - TASK-S03 (section labels, corner ticks, big statement, hero animation): merged, live.
 - TASK-S04 (brand identity v1.0): PR #4 merged 2026-12-03 00:37, deployed 01:02, live.
 - S05 (brand system, stronger use): mock-up on the canvas; choice 1 + 2 + 3 (W-21).
-- TASK-S06 (implement W-21): PR #5 reviewed 2026-12-03; footer logo size (W-17) and this file's copy added to the same PR; waiting for Erik's merge.
+- TASK-S06 (implement W-21, footer logo W-17): PR #5 merged 2026-12-03 10:04, deployed 10:05, live (ET/EN verified at 1440 and 390 px).
