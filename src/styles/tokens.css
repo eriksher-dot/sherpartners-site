@@ -48,6 +48,9 @@
   --radius: 4px;
   --gap-xl: 56px;
   --gap-l: 48px;
+
+  /* Compact logo height, header and footer alike (W-17). */
+  --logo-h: 48px;
 }
 
 @media (max-width: 640px) {
@@ -57,5 +60,6 @@
     --section-y-sm: 56px;
     --gap-xl: 32px;
     --gap-l: 32px;
+    --logo-h: 40px;
   }
 }

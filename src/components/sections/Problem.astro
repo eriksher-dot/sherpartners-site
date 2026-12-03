@@ -1,7 +1,7 @@
 ---
 import type { Locale } from '../../config';
 import { t } from '../../content/i18n';
-import SectionLabel from '../SectionLabel.astro';
+import SectionHead from '../SectionHead.astro';
 
 interface Props {
   locale: Locale;
@@ -13,8 +13,9 @@ const d = t(Astro.props.locale).problem;
 <section class="band-white" aria-labelledby="problem-title">
   <div class="container inner">
     <div class="head">
-      <SectionLabel locale={Astro.props.locale} section="problem" />
-      <h2 id="problem-title" class="h2">{d.title}</h2>
+      <SectionHead locale={Astro.props.locale} section="problem">
+        <h2 id="problem-title" class="h2">{d.title}</h2>
+      </SectionHead>
     </div>
     <div class="text text-2">
       {d.paragraphs.map((p) => <p>{p}</p>)}
@@ -37,9 +38,6 @@ const d = t(Astro.props.locale).problem;
   .head {
     flex: 1 1 420px;
     min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
   }
 
   .text {

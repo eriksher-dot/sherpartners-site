@@ -22,7 +22,7 @@ const links = [
 <footer class="site-footer">
   <div class="container inner">
     <div class="brand">
-      <Logo class="logo-footer" />
+      <Logo class="logo-footer" variant="mono-white" />
       <p>
         <span class="visually-hidden">SherPartners · </span>{d.footer.positioning} ·{' '}
         <span lang="en">{d.hero.slogan}</span>
@@ -44,10 +44,19 @@ const links = [
 </footer>
 
 <style>
+  /* Graphite band (W-21). Steel Blue is never text here (3.09:1). */
   .site-footer {
-    border-top: 1px solid var(--color-line);
+    background: var(--color-dark-bg);
     font-size: 15px;
-    color: var(--color-muted);
+    color: var(--color-dark-text-2);
+  }
+
+  .site-footer :global(:focus-visible) {
+    outline-color: var(--color-dark-text);
+  }
+
+  .copyright {
+    color: var(--color-dark-muted);
   }
 
   .inner {
@@ -56,7 +65,7 @@ const links = [
     gap: 16px 32px;
     justify-content: space-between;
     align-items: center;
-    padding-block: 40px;
+    padding-block: 48px;
   }
 
   .brand {
@@ -67,7 +76,7 @@ const links = [
   }
 
   .brand :global(.logo-footer) {
-    height: 36px;
+    height: var(--logo-h); /* same as the header (W-17) */
   }
 
   ul {
@@ -83,12 +92,13 @@ const links = [
   }
 
   a {
-    color: var(--color-muted);
+    color: var(--color-dark-text-2);
     display: inline-block;
     padding-block: 4px;
   }
 
+  /* The global hover adds the thicker underline. */
   a:hover {
-    color: var(--color-text);
+    color: var(--color-dark-text);
   }
 </style>

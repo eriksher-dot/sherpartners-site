@@ -1,20 +1,24 @@
 ---
-/** Decorative drafting-sheet label above a section heading: "—— 02 · Approach". */
-import { sectionOrder, type Locale, type SectionKey } from '../config';
+/**
+ * Decorative drafting-sheet label above a section heading: "—— Approach".
+ * The section number is shown by the module next to it (W-21), not repeated here.
+ */
+import { type Locale, type SectionKey } from '../config';
 import { t } from '../content/i18n';
+
+export type SectionTone = 'light' | 'grey' | 'dark';
 
 interface Props {
   locale: Locale;
   section: SectionKey;
-  dark?: boolean;
+  tone?: SectionTone;
 }
 
-const { locale, section, dark = false } = Astro.props;
-const number = String(sectionOrder.indexOf(section) + 1).padStart(2, '0');
+const { locale, section, tone = 'light' } = Astro.props;
 ---
 
-<p class:list={['section-label', 'label', { dark }]} aria-hidden="true">
-  <span class="rule"></span>{number} · {t(locale).sectionLabels[section]}
+<p class:list={['section-label', 'label', tone]} aria-hidden="true">
+  <span class="rule"></span>{t(locale).sectionLabels[section]}
 </p>
 
 <style>
@@ -30,6 +34,11 @@ const number = String(sectionOrder.indexOf(section) + 1).padStart(2, '0');
     width: 24px;
     height: 1px;
     background: currentColor;
+  }
+
+  /* --color-muted is 3.72:1 on Technical Grey (fails AA); text-2 is 5.13:1. */
+  .grey {
+    color: var(--color-text-2);
   }
 
   /* --color-muted is too dark on the Graphite band; the band's own tint is 8.1:1. */

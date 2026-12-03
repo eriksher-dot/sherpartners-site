@@ -1,0 +1,47 @@
+---
+/**
+ * Shared section head (W-21, TASK-S06 §2c): module + text block in a wrapping
+ * flex row. Module left of the label on wide screens, above it when the row
+ * wraps. The number comes from `sectionOrder`, nowhere else.
+ * The slot holds the heading and any intro text; the label is added here.
+ * The section wraps it in its own element for sizing (flex basis, max-width,
+ * margin): Astro's scoped styles do not reach a child component's root.
+ */
+import { sectionOrder, type Locale, type SectionKey } from '../config';
+import SectionLabel, { type SectionTone } from './SectionLabel.astro';
+import SectionModule, { type ModuleNumber } from './brand/SectionModule.astro';
+
+interface Props {
+  locale: Locale;
+  section: SectionKey;
+  tone?: SectionTone;
+}
+
+const { locale, section, tone = 'light' } = Astro.props;
+const number = (sectionOrder.indexOf(section) + 1) as ModuleNumber;
+---
+
+<div class="section-head">
+  <SectionModule number={number} tile={tone === 'dark'} />
+  <div class="section-head-text">
+    <SectionLabel locale={locale} section={section} tone={tone} />
+    <slot />
+  </div>
+</div>
+
+<style>
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 24px;
+    align-items: flex-start;
+  }
+
+  .section-head-text {
+    flex: 1 1 280px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--head-gap, 16px);
+  }
+</style>

@@ -5,13 +5,18 @@
  * accessible name. Size it by height only; width follows the viewBox.
  */
 import color from '../../../public/brand/sherpartners_logo_compact_color.svg?raw';
+import monoWhite from '../../../public/brand/sherpartners_logo_compact_mono_white.svg?raw';
 import { inlineDecorativeSvg } from '../../lib/inlineSvg';
 
 interface Props {
   class?: string;
+  /** `mono-white` for dark backgrounds (the Graphite footer). */
+  variant?: 'color' | 'mono-white';
 }
 
-const svg = inlineDecorativeSvg(color, ['logo', Astro.props.class].filter(Boolean).join(' '));
+const { class: className, variant = 'color' } = Astro.props;
+const raw = variant === 'mono-white' ? monoWhite : color;
+const svg = inlineDecorativeSvg(raw, ['logo', className].filter(Boolean).join(' '));
 ---
 
 <Fragment set:html={svg} />
